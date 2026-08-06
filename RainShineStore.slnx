@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="RainShineStore.ApiService/RainShineStore.ApiService.csproj" />
+  <Project Path="RainShineStore.AppHost/RainShineStore.AppHost.csproj" />
+  <Project Path="RainShineStore.ServiceDefaults/RainShineStore.ServiceDefaults.csproj" />
+  <Project Path="RainShineStore.Tests/RainShineStore.Tests.csproj" />
+  <Project Path="RainShineStore.Web/RainShineStore.Web.csproj" />
+</Solution>
