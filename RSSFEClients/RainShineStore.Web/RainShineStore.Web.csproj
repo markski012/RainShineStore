@@ -7,11 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\RainShineStore.ServiceDefaults\RainShineStore.ServiceDefaults.csproj" />
+    <PackageReference Include="Aspire.StackExchange.Redis.OutputCaching" Version="13.2.4" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.StackExchange.Redis.OutputCaching" Version="13.2.4" />
+    <ProjectReference Include="..\..\RainShineStore.ServiceDefaults\RainShineStore.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>

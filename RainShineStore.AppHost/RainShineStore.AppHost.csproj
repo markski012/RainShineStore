@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.2.4">
+﻿<Project Sdk="Aspire.AppHost.Sdk/13.2.4">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -10,7 +10,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\RainShineStore.ApiService\RainShineStore.ApiService.csproj" />
-    <ProjectReference Include="..\RainShineStore.Web\RainShineStore.Web.csproj" />
+    <ProjectReference Include="..\RSSBEServer\Admin.Api\Admin.Api.csproj" />
+    <ProjectReference Include="..\RSSBEServer\Basket.Api\Basket.Api.csproj" />
+    <ProjectReference Include="..\RSSBEServer\Catalog.Api\Catalog.Api.csproj" />
+    <ProjectReference Include="..\RSSFEClients\Admin.Web\Admin.Web.csproj" />
+    <ProjectReference Include="..\RSSFEClients\RainShineStore.Web\RainShineStore.Web.csproj" />
   </ItemGroup>
 
   <ItemGroup>

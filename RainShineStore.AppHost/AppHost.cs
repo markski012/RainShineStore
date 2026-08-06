@@ -13,4 +13,12 @@ builder.AddProject<Projects.RainShineStore_Web>("webfrontend")
     .WithReference(apiService)
     .WaitFor(apiService);
 
+builder.AddProject<Projects.Admin_Api>("admin-api");
+
+builder.AddProject<Projects.Admin_Web>("admin-web");
+
+builder.AddProject<Projects.Basket_Api>("basket-api");
+
+builder.AddProject<Projects.Catalog_Api>("catalog-api");
+
 builder.Build().Run();
