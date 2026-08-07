@@ -5,6 +5,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+	<RootNamespace>RainShineStore.AppHost</RootNamespace>
     <UserSecretsId>a53cd075-5287-4110-8923-b5def475fb10</UserSecretsId>
   </PropertyGroup>
 
