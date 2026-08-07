@@ -1,0 +1,6 @@
+@Driver.Web_HostAddress = http://localhost:5236
+
+GET {{Driver.Web_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

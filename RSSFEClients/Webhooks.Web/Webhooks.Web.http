@@ -1,0 +1,6 @@
+@Webhooks.Web_HostAddress = http://localhost:5276
+
+GET {{Webhooks.Web_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -13,15 +13,32 @@
     <Project Path="RainShineStore.AppHost/RainShineStore.AppHost.csproj" />
     <Project Path="RainShineStore.ServiceDefaults/RainShineStore.ServiceDefaults.csproj" />
   </Folder>
+  <Folder Name="/Sources/OrderPayment/">
+    <Project Path="OrderPayment/Ordering.Api/Ordering.Api.csproj" />
+    <Project Path="OrderPayment/Ordering.Domain/Ordering.Domain.csproj" Id="4a3b3113-2627-4804-84a9-032d283fc3e2" />
+    <Project Path="OrderPayment/Ordering.Infrastructure/Ordering.Infrastructure.csproj" Id="8611795e-98f1-4075-8dd5-23517a6be620" />
+    <Project Path="OrderPayment/OrderProcessor/OrderProcessor.csproj" />
+    <Project Path="OrderPayment/PaymentProcessor/PaymentProcessor.csproj" />
+  </Folder>
   <Folder Name="/Sources/RSSClients/">
     <Project Path="RSSFEClients/Admin.Web/Admin.Web.csproj" />
+    <Project Path="RSSFEClients/Driver.Web/Driver.Web.csproj" />
     <Project Path="RSSFEClients/RainShineStore.Web/RainShineStore.Web.csproj" />
+    <Project Path="RSSFEClients/Webhooks.Web/Webhooks.Web.csproj" />
   </Folder>
   <Folder Name="/Sources/RSSServer/">
     <Project Path="RainShineStore.ApiService/RainShineStore.ApiService.csproj" />
     <Project Path="RSSBEServer/Admin.Api/Admin.Api.csproj" />
     <Project Path="RSSBEServer/Basket.Api/Basket.Api.csproj" />
     <Project Path="RSSBEServer/Catalog.Api/Catalog.Api.csproj" />
+    <Project Path="RSSBEServer/Delivery.Api/Delivery.Api.csproj" />
+    <Project Path="RSSBEServer/GatewayService.Api/GatewayService.Api.csproj" />
+    <Project Path="RSSBEServer/IdentityService.Api/IdentityService.Api.csproj" />
+    <Project Path="RSSBEServer/SearchService.Api/SearchService.Api.csproj" />
+  </Folder>
+  <Folder Name="/Sources/Webhooks/">
+    <Project Path="Webhooks/Webhooks.Api/Webhooks.Api.csproj" />
+    <Project Path="Webhooks/Webhooks.Contracts/Webhooks.Contracts.csproj" Id="7b79299a-705a-483b-a8f1-e3b8860b5975" />
   </Folder>
   <Folder Name="/Tests/">
     <Project Path="RainShineStore.Tests/RainShineStore.Tests.csproj" />
