@@ -2,21 +2,36 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
+    <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-	  <InvariantGlobalization>true</InvariantGlobalization>
-	  <RootNamespace>RainShineStore.Basket.Api</RootNamespace>
-	  <PublishAot>true</PublishAot>
+	<InvariantGlobalization>true</InvariantGlobalization>
+	<PublishAot>true</PublishAot>
+	<InvariantGlobalization>true</InvariantGlobalization>
+	<RootNamespace>RainShineStore.Basket.Api</RootNamespace>
+	<PublishAot>true</PublishAot>
 	  
   </PropertyGroup>
 
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.10" />
+		<PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.10" />
+		<PackageReference Include="Microsoft.OpenApi" Version="2.11.0" />
+		<PackageReference Include="OpenTelemetry.Api" Version="1.17.0" />
+		<PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.17.0" />
+		<PackageReference Include="StackExchange.Redis" Version="2.13.1" />
+		<PackageReference Include="Azure.Identity" Version="1.21.0" />
+		<PackageReference Include="Microsoft.Azure.StackExchangeRedis" Version="3.3.1" />
+		<PackageReference Include="Grpc.AspNetCore" Version="2.83.0" />
+		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.23.0" />
+	</ItemGroup>
+
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.10" />
-    <PackageReference Include="Microsoft.OpenApi" Version="2.10.0" />
+    <ProjectReference Include="..\..\Library\EventBusRabbitMQ\EventBusRabbitMQ.csproj" />
+    <ProjectReference Include="..\..\RainShineStore.ServiceDefaults\RainShineStore.ServiceDefaults.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\RainShineStore.ServiceDefaults\RainShineStore.ServiceDefaults.csproj" />
+	  <Protobuf Include="Protos\basket.proto" GrpcServices="Server" />
   </ItemGroup>
 
 </Project>

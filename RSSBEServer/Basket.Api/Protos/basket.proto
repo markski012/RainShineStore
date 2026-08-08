@@ -1,0 +1,35 @@
+  syntax = "proto3";
+  option csharp_namespace = "Basket.Api.Protos.Grpc";
+
+  package BasketApi;
+
+  service Basket {
+    rpc GetBasket(GetBasketRequest) returns (CustomerBasketResponse) {}
+    rpc UpdateBasket(UpdateBasketRequest) returns (CustomerBasketResponse) {}
+    rpc DeleteBasket(DeleteBasketRequest) returns (DeleteBasketResponse) {}
+  }
+  
+  message GetBasketRequest {
+  }
+  
+  message CustomerBasketResponse {
+      repeated BasketItem items = 1;
+  }
+  
+  message BasketItem {
+      int32 product_id = 2;
+      int32 quantity = 6;
+      double unit_price = 3;
+      string product_name = 4;
+      string picture_url = 5;
+  }
+  
+  message UpdateBasketRequest {
+      repeated BasketItem items = 2;
+  }
+  
+  message DeleteBasketRequest {
+  }
+  
+  message DeleteBasketResponse {
+  }
