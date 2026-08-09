@@ -1,6 +1,4 @@
-@Catalog.Api_HostAddress = http://localhost:5091
+@Catalog.Api_HostAddress = http://localhost:20310
 
-GET {{Catalog.Api_HostAddress}}/weatherforecast/
-Accept: application/json
 
 ###

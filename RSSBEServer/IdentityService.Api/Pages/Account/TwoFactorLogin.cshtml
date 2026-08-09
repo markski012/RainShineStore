@@ -1,0 +1,30 @@
+﻿@page
+@model RainShineStore.IdentityService.Api.Pages.Account.TwoFactorLoginModel
+@{
+    ViewData["Title"] = "Two-Factor Authentication";
+}
+
+<div class="card-header text-center">
+    <h4 class="mb-0"><i class="bi bi-shield-lock me-2"></i>Two-Factor Authentication</h4>
+</div>
+<div class="card-body">
+    @if (Model.ErrorMessage is not null)
+    {
+        <div class="alert alert-danger py-2">@Model.ErrorMessage</div>
+    }
+    <p class="text-muted small">Enter the 6-digit code from your authenticator app.</p>
+    <form method="post" asp-route-returnUrl="@Model.ReturnUrl" data-recaptcha-action="identity_two_factor">
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="Input.TwoFactorCode" class="form-label">Authenticator Code</label>
+            <input asp-for="Input.TwoFactorCode" class="form-control form-control-lg text-center"
+                   autocomplete="one-time-code" inputmode="numeric" maxlength="7" autofocus />
+            <span asp-validation-for="Input.TwoFactorCode" class="text-danger small"></span>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="Input.RememberMachine" class="form-check-input" type="checkbox" />
+            <label asp-for="Input.RememberMachine" class="form-check-label">Remember this machine</label>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Verify</button>
+    </form>
+</div>

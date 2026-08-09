@@ -1,0 +1,43 @@
+﻿@page
+@model RainShineStore.IdentityService.Api.Pages.Account.Manage.EnableAuthenticatorModel
+@{
+    ViewData["Title"] = "Enable Authenticator";
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<div class="card-header text-center">
+    <h4 class="mb-0"><i class="bi bi-shield-lock me-2"></i>Enable Authenticator App</h4>
+</div>
+<div class="card-body">
+    @if (Model.SuccessMessage is not null)
+    {
+        <div class="alert alert-success">@Model.SuccessMessage</div>
+    }
+    @if (Model.ErrorMessage is not null)
+    {
+        <div class="alert alert-danger">@Model.ErrorMessage</div>
+    }
+
+    <p class="text-muted small">Scan the QR code below with your authenticator app (e.g. Google Authenticator, Authy).</p>
+
+    <div class="text-center mb-3">
+        <div id="qrcode" class="d-inline-block"></div>
+    </div>
+
+    <p class="text-muted small text-center">Or enter this key manually: <code>@Model.SharedKey</code></p>
+
+    <form method="post">
+        <div class="mb-3">
+            <label asp-for="Input.Code" class="form-label">Verification Code</label>
+            <input asp-for="Input.Code" class="form-control text-center" autocomplete="one-time-code"
+                   inputmode="numeric" maxlength="7" autofocus />
+            <span asp-validation-for="Input.Code" class="text-danger small"></span>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Verify &amp; Enable</button>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@@1.0.0/qrcode.min.js"></script>
+<script>
+    new QRCode(document.getElementById("qrcode"), "@Model.AuthenticatorUri");
+</script>

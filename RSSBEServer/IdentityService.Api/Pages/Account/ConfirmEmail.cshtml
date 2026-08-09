@@ -1,0 +1,44 @@
+﻿@page
+@model RainShineStore.IdentityService.Api.Pages.Account.ConfirmEmailModel
+@{
+    ViewData["Title"] = "Email Confirmed";
+}
+
+<div class="card-header text-center">
+    @if (Model.IsSuccess)
+    {
+        <i class="bi bi-envelope-check-fill fs-2 mb-1 d-block text-success"></i>
+        <h5 class="mb-0 fw-bold">Email Confirmed</h5>
+        <p class="mb-0 opacity-75 small">Your account is now active</p>
+    }
+    else
+    {
+        <i class="bi bi-envelope-x-fill fs-2 mb-1 d-block text-danger"></i>
+        <h5 class="mb-0 fw-bold">Confirmation Failed</h5>
+        <p class="mb-0 opacity-75 small">The link may have expired</p>
+    }
+</div>
+
+<div class="card-body text-center">
+    @if (Model.IsSuccess)
+    {
+        <div class="alert alert-success d-flex align-items-center gap-2" role="alert">
+            <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+            <span>Your email has been confirmed. You can now sign in.</span>
+        </div>
+        <a asp-page="/Account/Login" class="btn btn-primary">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Sign in
+        </a>
+    }
+    else
+    {
+        <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+            <i class="bi bi-exclamation-circle-fill flex-shrink-0"></i>
+            <span>@(Model.ErrorMessage ?? "The confirmation link is invalid or has expired.")</span>
+        </div>
+        <a asp-page="/Account/Register" class="btn btn-outline-primary me-2">
+            <i class="bi bi-person-plus me-1"></i>Register again
+        </a>
+        <a asp-page="/Account/Login" class="btn btn-link">Back to sign in</a>
+    }
+</div>

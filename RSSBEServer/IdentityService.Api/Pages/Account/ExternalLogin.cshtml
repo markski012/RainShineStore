@@ -1,0 +1,20 @@
+﻿@page
+@model RainShineStore.IdentityService.Api.Pages.Account.ExternalLoginModel
+@{
+    ViewData["Title"] = "External Login";
+}
+
+<div class="card-header text-center">
+    <h4 class="mb-0"><i class="bi bi-box-arrow-in-right me-2"></i>External Login</h4>
+</div>
+<div class="card-body">
+    @if (Model.ErrorMessage is not null)
+    {
+        <div class="alert alert-danger">@Model.ErrorMessage</div>
+        <a asp-page="/Account/Login" class="btn btn-outline-secondary w-100">Back to Login</a>
+    }
+    else
+    {
+        <p class="text-muted">Completing sign-in via @Model.Provider…</p>
+    }
+</div>

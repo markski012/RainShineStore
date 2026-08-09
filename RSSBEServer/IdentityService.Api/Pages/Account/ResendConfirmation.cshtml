@@ -1,0 +1,57 @@
+﻿@page
+@model RainShineStore.IdentityService.Api.Pages.Account.ResendConfirmationModel
+@{
+    ViewData["Title"] = "Resend Confirmation Email";
+}
+
+<div class="card-header text-center">
+    <i class="bi bi-envelope-arrow-up fs-2 mb-1 d-block"></i>
+    <h5 class="mb-0 fw-bold">Resend Confirmation</h5>
+    <p class="mb-0 opacity-75 small">We'll send you a new confirmation link</p>
+</div>
+
+<div class="card-body">
+    @if (Model.EmailSent)
+    {
+        <div class="alert alert-success d-flex align-items-center gap-2" role="alert">
+            <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+            <span>If that email is registered and unconfirmed, a new link has been sent.</span>
+        </div>
+        <div class="text-center">
+            <a asp-page="/Account/Login" class="btn btn-outline-primary">Back to sign in</a>
+        </div>
+    }
+    else
+    {
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
+                <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+                <span>@Model.ErrorMessage</span>
+            </div>
+        }
+
+        <form method="post" data-recaptcha-action="identity_resend_confirmation">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="mb-3">
+                <label asp-for="Input.Email" class="form-label fw-semibold">
+                    <i class="bi bi-envelope me-1"></i>Email address
+                </label>
+                <input asp-for="Input.Email" class="form-control form-control-lg"
+                       type="email" autofocus placeholder="you@example.com" />
+                <span asp-validation-for="Input.Email" class="text-danger small"></span>
+            </div>
+
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="bi bi-send me-2"></i>Send confirmation link
+                </button>
+            </div>
+
+            <p class="text-center text-muted small mb-0">
+                Already confirmed?
+                <a asp-page="/Account/Login" class="fw-semibold text-decoration-none">Sign in</a>
+            </p>
+        </form>
+    }
+</div>

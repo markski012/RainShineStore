@@ -7,9 +7,19 @@
 	<RootNamespace>RainShineStore.Web</RootNamespace>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Aspire.StackExchange.Redis.OutputCaching" Version="13.2.4" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.10" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.10" />
+		<PackageReference Include="Grpc.Net.Client" Version="2.83.0" />
+		<PackageReference Include="Grpc.Net.ClientFactory" Version="2.83.0" />
+		<PackageReference Include="Grpc.Tools" Version="2.83.0">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Google.Protobuf" Version="3.35.1" />
+		<PackageReference Include="Microsoft.OpenApi" Version="2.11.0" />
+		<PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.17.0" />
+	</ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\RainShineStore.ServiceDefaults\RainShineStore.ServiceDefaults.csproj" />

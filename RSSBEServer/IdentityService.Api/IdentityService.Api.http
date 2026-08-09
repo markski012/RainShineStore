@@ -1,6 +1,134 @@
-@IdentityService.Api_HostAddress = http://localhost:5012
+@IdentityService.Api_HostAddress = http://localhost:20308
+ 
+@baseUrl = http://localhost:20310
+@clientId = catalog-api
+@clientSecret = catalog-api-secret
+@scope = catalog
 
-GET {{IdentityService.Api_HostAddress}}/weatherforecast/
+### ── OIDC Discovery ──────────────────────────────────────────────────────────
+
+# GET /.well-known/openid-configuration
+GET {{baseUrl}}/.well-known/openid-configuration
 Accept: application/json
+
+###
+
+### ── Token — Client Credentials ─────────────────────────────────────────────
+
+# POST /connect/token — client_credentials
+POST {{baseUrl}}/connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&client_id={{clientId}}&client_secret={{clientSecret}}&scope={{scope}}
+
+###
+
+# @name tokenResponse
+# (Set @accessToken to the token from the previous response)
+@accessToken = YOUR_ACCESS_TOKEN_HERE
+
+### ── UserInfo ─────────────────────────────────────────────────────────────────
+
+# GET /connect/userinfo — requires Bearer token
+GET {{baseUrl}}/connect/userinfo
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+###
+
+### ── REST API — Current user ─────────────────────────────────────────────────
+
+# GET /api/users/me
+GET {{baseUrl}}/api/users/me
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+###
+
+# PUT /api/users/me — update profile
+PUT {{baseUrl}}/api/users/me
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Smith",
+  "phoneNumber": "+1-555-0100"
+}
+
+###
+
+# POST /api/users/me/change-password
+POST {{baseUrl}}/api/users/me/change-password
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "currentPassword": "alice123",
+  "newPassword": "alice456!"
+}
+
+###
+
+# DELETE /api/users/me — account self-deletion (requires password)
+DELETE {{baseUrl}}/api/users/me
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "currentPassword": "alice123"
+}
+
+###
+
+### ── REST API — Admin operations (Admin role required) ───────────────────────
+
+# GET /api/users — list all users
+GET {{baseUrl}}/api/users?page=1&pageSize=20
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+###
+
+# DELETE /api/users/{id} — admin delete a user
+DELETE {{baseUrl}}/api/users/REPLACE_WITH_USER_ID
+Authorization: Bearer {{accessToken}}
+
+###
+
+### ── Token Revocation ────────────────────────────────────────────────────────
+
+# POST /connect/revoke — revoke a token
+POST {{baseUrl}}/connect/revoke
+Content-Type: application/x-www-form-urlencoded
+
+token={{accessToken}}&token_type_hint=access_token&client_id=maui-registration&client_secret={{clientSecret}}
+
+###
+
+### ── Token Introspection ─────────────────────────────────────────────────────
+
+# POST /connect/introspect — validate a token (resource server auth)
+POST {{baseUrl}}/connect/introspect
+Content-Type: application/x-www-form-urlencoded
+Authorization: Basic Y2F0YWxvZy1hcGk6Y2F0YWxvZy1hcGktc2VjcmV0
+
+token={{accessToken}}
+
+###
+
+### ── Scalar / OpenAPI ────────────────────────────────────────────────────────
+
+# GET /scalar/v1 — Scalar UI
+GET {{baseUrl}}/scalar/v1
+
+###
+
+# GET /openapi/v1.json — raw OpenAPI document
+GET {{baseUrl}}/openapi/v1.json
+Accept: application/json
+
+###
+
 
 ###

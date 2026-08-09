@@ -1,0 +1,32 @@
+﻿@page
+@model RainShineStore.IdentityService.Api.Pages.Account.RegisterConfirmationModel
+@{
+    ViewData["Title"] = "Registration Successful";
+}
+
+<div class="card-header text-center">
+    <i class="bi bi-envelope-check fs-2 mb-1 d-block text-success"></i>
+    <h5 class="mb-0 fw-bold">Check your email</h5>
+    <p class="mb-0 opacity-75 small">One more step to go</p>
+</div>
+
+<div class="card-body text-center">
+    <div class="alert alert-success d-flex align-items-center gap-2 text-start" role="alert">
+        <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+        <span>
+            We've sent a confirmation link to <strong>@Model.Email</strong>.
+            Please check your inbox and click the link to activate your account.
+        </span>
+    </div>
+
+    <p class="text-muted small mb-3">
+        Didn't receive it? Check your spam folder, or
+        <a asp-page="/Account/ResendConfirmation" class="text-decoration-none">resend the confirmation email</a>.
+    </p>
+
+    <a asp-page="/Account/Login"
+       asp-route-returnUrl="@Model.ReturnUrl"
+       class="btn btn-outline-primary">
+        <i class="bi bi-box-arrow-in-right me-2"></i>Back to sign in
+    </a>
+</div>

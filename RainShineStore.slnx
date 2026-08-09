@@ -8,6 +8,7 @@
     <Project Path="Library/EventBusServiceBus/EventBusServiceBus.csproj" Id="317e472a-f65f-4af7-b8bc-3db2e667d6ee" />
     <Project Path="Library/IntegrationEventLogEF/IntegrationEventLogEF.csproj" />
   </Folder>
+  <Folder Name="/Solution Items/" />
   <Folder Name="/Sources/" />
   <Folder Name="/Sources/Aspire/">
     <Project Path="RainShineStore.AppHost/RainShineStore.AppHost.csproj" />

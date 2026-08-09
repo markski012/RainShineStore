@@ -1,0 +1,62 @@
+﻿@page
+@model RainShineStore.IdentityService.Api.Pages.Connect.AuthorizeModel
+@{
+    ViewData["Title"] = "Authorize Application";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<div class="card-header text-center">
+    <i class="bi bi-shield-check fs-2 mb-1 d-block"></i>
+    <h5 class="mb-0 fw-bold">Authorize Access</h5>
+    <p class="mb-0 opacity-75 small">Review the requested permissions</p>
+</div>
+
+<div class="card-body">
+    <div class="text-center mb-4">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-light border mb-3"
+             style="width:56px;height:56px">
+            <i class="bi bi-app fs-3 text-primary"></i>
+        </div>
+        <h6 class="fw-bold mb-1">@Model.ApplicationName</h6>
+        <p class="text-muted small mb-0">
+            is requesting access to your Rain &amp; Shine account
+        </p>
+    </div>
+
+    @if (Model.Scopes.Any())
+    {
+        <div class="mb-4">
+            <p class="text-muted small fw-semibold mb-2">This app will be able to:</p>
+            <ul class="list-unstyled mb-0">
+                @foreach (var scope in Model.Scopes)
+                {
+                    <li class="d-flex align-items-center gap-2 mb-2 small">
+                        <i class="bi bi-check-circle-fill text-success flex-shrink-0"></i>
+                        <span>@scope</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+
+    <div class="alert alert-light border small mb-4">
+        <i class="bi bi-info-circle text-primary me-1"></i>
+        You can revoke access at any time from your account settings.
+    </div>
+
+    <form method="post">
+        @foreach (var parameter in Model.Parameters)
+        {
+            <input type="hidden" name="@parameter.Key" value="@parameter.Value" />
+        }
+
+        <div class="d-grid gap-2">
+            <button type="submit" name="consent" value="grant" class="btn btn-primary btn-lg">
+                <i class="bi bi-shield-check me-2"></i>Allow Access
+            </button>
+            <button type="submit" name="consent" value="deny" class="btn btn-outline-danger">
+                <i class="bi bi-x-circle me-2"></i>Deny
+            </button>
+        </div>
+    </form>
+</div>

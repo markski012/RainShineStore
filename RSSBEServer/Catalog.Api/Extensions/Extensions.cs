@@ -32,14 +32,14 @@ public static class Extensions
         builder.Services.AddTransient<IIntegrationEventLogService, IntegrationEventLogService<CatalogContext>>();
         builder.Services.AddTransient<ICatalogIntegrationEventService, CatalogIntegrationEventService>();
 
-        builder.AddRabbitMQEventBus("eventbus")
-               .AddSubscription<OrderStatusChangedToAwaitingValidationIntegrationEvent, OrderStatusChangedToAwaitingValidationIntegrationEventHandler>()
-               .AddSubscription<OrderStatusChangedToPaidIntegrationEvent, OrderStatusChangedToPaidIntegrationEventHandler>();
+        builder.AddRabbitMQEventBus("eventbus");
+               //.AddSubscription<OrderStatusChangedToAwaitingValidationIntegrat    ionEvent, OrderStatusChangedToAwaitingValidationIntegrationEventHandler>()
+               //.AddSubscription<OrderStatusChangedToPaidIntegrationEvent, OrderStatusChangedToPaidIntegrationEventHandler>();
 
         builder.Services.AddOptions<CatalogOptions>()
             .BindConfiguration(nameof(CatalogOptions));
 
-        // S3-compatible storage or plain HTTP fallback for local development.
+        // S3-compatible storage or plain HTTP fallback for local development.      
         builder.Services.AddOptions<CloudStorageOptions>()
             .BindConfiguration("CloudStorage");
 
