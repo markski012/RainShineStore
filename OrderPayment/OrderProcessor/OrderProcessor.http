@@ -1,6 +1,4 @@
-@OrderProcessor_HostAddress = http://localhost:5201
+@OrderProcessor_HostAddress = http://localhost:32785
 
-GET {{OrderProcessor_HostAddress}}/weatherforecast/
-Accept: application/json
 
 ###

@@ -1,6 +1,3 @@
-@Delivery.Api_HostAddress = http://localhost:5187
-
-GET {{Delivery.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+@Delivery.Api_HostAddress = http://localhost:20312
 
 ###

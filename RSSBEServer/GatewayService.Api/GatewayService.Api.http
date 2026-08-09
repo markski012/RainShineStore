@@ -1,4 +1,4 @@
-@GatewayService.Api_HostAddress = http://localhost:5062
+@GatewayService.Api_HostAddress = http://localhost:32738
 
 
 

@@ -1,4 +1,4 @@
-@IdentityService.Api_HostAddress = http://localhost:20308
+@IdentityService.Api_HostAddress = http://localhost:37528
  
 @baseUrl = http://localhost:20310
 @clientId = catalog-api
@@ -43,43 +43,6 @@ GET {{baseUrl}}/api/users/me
 Authorization: Bearer {{accessToken}}
 Accept: application/json
 
-###
-
-# PUT /api/users/me — update profile
-PUT {{baseUrl}}/api/users/me
-Authorization: Bearer {{accessToken}}
-Content-Type: application/json
-
-{
-  "firstName": "Alice",
-  "lastName": "Smith",
-  "phoneNumber": "+1-555-0100"
-}
-
-###
-
-# POST /api/users/me/change-password
-POST {{baseUrl}}/api/users/me/change-password
-Authorization: Bearer {{accessToken}}
-Content-Type: application/json
-
-{
-  "currentPassword": "alice123",
-  "newPassword": "alice456!"
-}
-
-###
-
-# DELETE /api/users/me — account self-deletion (requires password)
-DELETE {{baseUrl}}/api/users/me
-Authorization: Bearer {{accessToken}}
-Content-Type: application/json
-
-{
-  "currentPassword": "alice123"
-}
-
-###
 
 ### ── REST API — Admin operations (Admin role required) ───────────────────────
 

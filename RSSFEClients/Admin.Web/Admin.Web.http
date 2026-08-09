@@ -1,6 +1,3 @@
-@Admin.Web_HostAddress = http://localhost:5238
-
-GET {{Admin.Web_HostAddress}}/weatherforecast/
-Accept: application/json
+@Admin.Web_HostAddress = http://localhost:53830
 
 ###

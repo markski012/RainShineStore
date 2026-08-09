@@ -1,6 +1,4 @@
-@Basket.Api_HostAddress = http://localhost:5288
+@Basket.Api_HostAddress = http://localhost:20308
 
-GET {{Basket.Api_HostAddress}}/weatherforecast/
-Accept: application/json
 
 ###
