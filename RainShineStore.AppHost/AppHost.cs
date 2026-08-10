@@ -74,6 +74,7 @@ var adminApi = builder.AddProject<Projects.Admin_Api>("admin-api")
 // (see infra/coturn/) for NAT traversal between peers' browsers.
 var chatApi = builder.AddProject<Projects.Chat_Api>("chat-api")
     .WithReference(chatDb)
+    .WaitFor(identityApi)
     .WithHttpHealthCheck("/health")
     .WithEnvironment("Identity__Url", identityEndpoint)
     .WithEnvironment("Coturn__Realm", builder.Configuration["Coturn:Realm"])

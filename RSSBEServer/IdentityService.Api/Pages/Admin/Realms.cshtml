@@ -1,0 +1,62 @@
+﻿@page
+@model RainShineStore.IdentityService.Api.Pages.Admin.RealmsModel
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin,SuperAdmin")]
+@{
+    ViewData["Title"] = "Realm Administration";
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<div class="card-header text-center">
+    <h4 class="mb-0"><i class="bi bi-diagram-3 me-2"></i>Realm Administration</h4>
+    <p class="mb-0 opacity-75 small">Multi-tenant realms served by this Identity Service</p>
+    <div class="mt-2">
+        <a asp-page="/Admin/Users" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-people me-1"></i>Users
+        </a>
+        <a asp-page="/Admin/AuditLog" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-journal-text me-1"></i>Audit Log
+        </a>
+    </div>
+</div>
+<div class="card-body p-0">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Realm</th>
+                    <th>Display Name</th>
+                    <th>Audiences</th>
+                    <th>Subscribers</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var realm in Model.Realms)
+                {
+                    <tr>
+                        <td>
+                            <code>@realm.Key</code>
+                            @if (realm.IsDefault)
+                            {
+                                <span class="badge bg-info ms-1">default</span>
+                            }
+                        </td>
+                        <td>@realm.DisplayName</td>
+                        <td>
+                            @foreach (var audience in realm.Audiences)
+                            {
+                                <span class="badge bg-secondary me-1">@audience</span>
+                            }
+                        </td>
+                        <td><span class="badge bg-primary">@realm.UserCount</span></td>
+                        <td>
+                            <a asp-page="/Admin/Users" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-people me-1"></i>View users
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

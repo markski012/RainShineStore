@@ -9,7 +9,8 @@ namespace RainShineStore.IdentityService.Api.Pages.Account
 {
     public class TwoFactorLoginModel(
     SignInManager<ApplicationUser> signInManager,
-    RecaptchaService recaptcha) : PageModel
+    RecaptchaService recaptcha,
+    IConfiguration configuration) : PageModel
     {
         [BindProperty]
         public InputModel Input { get; set; } = new();
@@ -47,7 +48,7 @@ namespace RainShineStore.IdentityService.Api.Pages.Account
             {
                 if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     return LocalRedirect(returnUrl);
-                return LocalRedirect("/");
+                return Redirect(MemberRedirect.GetStorefrontUrl(configuration));
             }
 
             ErrorMessage = "Invalid authenticator code.";

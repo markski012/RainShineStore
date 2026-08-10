@@ -1,0 +1,62 @@
+﻿@page
+@model RainShineStore.IdentityService.Api.Pages.Admin.LoginModel
+@inject RainShineStore.IdentityService.Api.Services.RecaptchaService RecaptchaSvc
+@{
+    ViewData["Title"] = "Administrator sign in";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<div class="card-header text-center bg-dark">
+    <i class="bi bi-shield-lock-fill fs-2 mb-1 d-block"></i>
+    <h5 class="mb-0 fw-bold">Realm Administration</h5>
+    <p class="mb-0 opacity-75 small">Sign in with an administrator account</p>
+</div>
+
+<div class="card-body">
+    <div class="alert alert-warning d-flex align-items-center gap-2 small" role="alert">
+        <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+        <span>This sign-in page is restricted to Admin / SuperAdmin accounts only.</span>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+            <i class="bi bi-exclamation-circle-fill flex-shrink-0"></i>
+            <span>@Model.ErrorMessage</span>
+        </div>
+    }
+
+    <form method="post" data-recaptcha-action="@(RecaptchaSvc.IsEnabled ? "identity_admin_login" : null)">
+        <input asp-for="Input.ReturnUrl" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Username" class="form-label fw-semibold">
+                <i class="bi bi-person-badge me-1"></i>Administrator username or email
+            </label>
+            <input asp-for="Input.Username" class="form-control form-control-lg"
+                   type="text" autocomplete="username" autofocus />
+            <span asp-validation-for="Input.Username" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Input.Password" class="form-label fw-semibold">
+                <i class="bi bi-lock me-1"></i>Password
+            </label>
+            <input asp-for="Input.Password" class="form-control form-control-lg"
+                   type="password" autocomplete="current-password" />
+            <span asp-validation-for="Input.Password" class="text-danger small"></span>
+        </div>
+
+        <div class="d-grid mb-3">
+            <button type="submit" class="btn btn-dark btn-lg">
+                <i class="bi bi-shield-lock me-2"></i>Sign in as Administrator
+            </button>
+        </div>
+
+        <p class="text-center text-muted small mb-0">
+            Not an administrator?
+            <a asp-page="/Account/Login" class="fw-semibold text-decoration-none">Go to member sign in</a>
+        </p>
+    </form>
+</div>

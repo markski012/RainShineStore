@@ -7,7 +7,7 @@ using RainShineStore.IdentityService.Api.Models;
 
 namespace RainShineStore.IdentityService.Api.Pages.Admin
 {
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,SuperAdmin")]
     public class AuditLogModel(ApplicationDbContext db) : PageModel
     {
         public List<AuditLog> Logs { get; private set; } = [];

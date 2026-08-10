@@ -26,6 +26,7 @@ namespace RainShineStore.IdentityService.Api.Middleware
         {
             if (!IsConnectPath(context.Request.Path))
             {
+                
                 await next(context);
                 return;
             }

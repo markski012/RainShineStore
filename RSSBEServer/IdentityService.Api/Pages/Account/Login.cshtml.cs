@@ -12,7 +12,8 @@ namespace RainShineStore.IdentityService.Api.Pages.Account
     SignInManager<ApplicationUser> signInManager,
     UserManager<ApplicationUser> userManager,
     IAuditLogger auditLogger,
-    RecaptchaService recaptcha) : PageModel
+    RecaptchaService recaptcha,
+    IConfiguration configuration) : PageModel
     {
         [BindProperty]
         public InputModel Input { get; set; } = new();
@@ -64,7 +65,10 @@ namespace RainShineStore.IdentityService.Api.Pages.Account
                 var returnUrl = Input.ReturnUrl;
                 if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     return LocalRedirect(returnUrl);
-                return LocalRedirect("/");
+
+                // Subscriber/member logins have no OIDC return trip context (e.g. they
+                // came here directly), so send them straight to the storefront.
+                return Redirect(MemberRedirect.GetStorefrontUrl(configuration));
             }
 
             if (result.RequiresTwoFactor)

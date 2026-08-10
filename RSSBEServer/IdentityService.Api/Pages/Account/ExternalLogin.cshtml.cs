@@ -2,13 +2,15 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using RainShineStore.IdentityService.Api.Models;
+using RainShineStore.IdentityService.Api.Services;
 using System.Security.Claims;
 
 namespace RainShineStore.IdentityService.Api.Pages.Account
 {
     public class ExternalLoginModel(
     SignInManager<ApplicationUser> signInManager,
-    UserManager<ApplicationUser> userManager) : PageModel
+    UserManager<ApplicationUser> userManager,
+    IConfiguration configuration) : PageModel
     {
         public string? Provider { get; set; }
         public string? ErrorMessage { get; set; }
@@ -38,7 +40,7 @@ namespace RainShineStore.IdentityService.Api.Pages.Account
             {
                 if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     return LocalRedirect(returnUrl);
-                return LocalRedirect("/");
+                return Redirect(MemberRedirect.GetStorefrontUrl(configuration));
             }
 
             var email = info.Principal.FindFirstValue(ClaimTypes.Email) ?? string.Empty;
@@ -64,7 +66,7 @@ namespace RainShineStore.IdentityService.Api.Pages.Account
 
                 if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     return LocalRedirect(returnUrl);
-                return LocalRedirect("/");
+                return Redirect(MemberRedirect.GetStorefrontUrl(configuration));
             }
 
             ErrorMessage = string.Join("; ", createResult.Errors.Select(e => e.Description));
