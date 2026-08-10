@@ -156,10 +156,16 @@ identityApi
 
 static bool ShouldUseHttpForEndpoints()
 {
-    const string EnvVarName = "RAINSHINESTORE_USE_HTTP_ENDPOINTS";
+    // Most projects in this solution (identity-api included) only define an
+    // "http" launch profile, not "https". Defaulting to "https" here would make
+    // DCP fail to resolve identity-api's own endpoint (and everything wired to
+    // it) whenever this env var isn't explicitly set - which is always the case
+    // when launching from Visual Studio. So default to "http" and only opt in
+    // to "https" endpoints when explicitly requested.
+    const string EnvVarName = "RAINSHINESTORE_USE_HTTPS_ENDPOINTS";
     var envValue = Environment.GetEnvironmentVariable(EnvVarName);
 
-    return int.TryParse(envValue, out int result) && result == 1;
+    return !(int.TryParse(envValue, out int result) && result == 1);
 }
 
 builder.Build().Run();
