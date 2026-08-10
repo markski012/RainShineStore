@@ -2,6 +2,8 @@
   <Folder Name="/Library/">
     <Project Path="Library/Admin.Domain/Admin.Domain.csproj" Id="61a34d9a-9d7b-48fc-8737-782eae7f0e06" />
     <Project Path="Library/Admin.Infrastructure/Admin.Infrastructure.csproj" Id="1109d7cf-26ad-4cf3-b295-7f442cf29482" />
+    <Project Path="Library/Chat.Domain/Chat.Domain.csproj" />
+    <Project Path="Library/Chat.Infrastructure/Chat.Infrastructure.csproj" />
     <Project Path="Library/Contract/Contract.csproj" />
     <Project Path="Library/Delivery.Domain/Delivery.Domain.csproj" />
     <Project Path="Library/Delivery.Infrastructure/Delivery.Infrastructure.csproj" />
@@ -34,6 +36,7 @@
     <Project Path="RSSBEServer/Admin.Api/Admin.Api.csproj" />
     <Project Path="RSSBEServer/Basket.Api/Basket.Api.csproj" />
     <Project Path="RSSBEServer/Catalog.Api/Catalog.Api.csproj" />
+    <Project Path="RSSBEServer/Chat.Api/Chat.Api.csproj" />
     <Project Path="RSSBEServer/Delivery.Api/Delivery.Api.csproj" />
     <Project Path="RSSBEServer/GatewayService.Api/GatewayService.Api.csproj" />
     <Project Path="RSSBEServer/IdentityService.Api/IdentityService.Api.csproj" />

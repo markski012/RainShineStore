@@ -1,0 +1,145 @@
+﻿@page "/chat/{ConversationId:guid}"
+@rendermode InteractiveServer
+@using RainShineStore.Web.Chat
+@inject IHttpClientFactory HttpClientFactory
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<PageTitle>Live Chat</PageTitle>
+
+<h3>Live Chat</h3>
+<p class="text-muted">Status: @_connectionState</p>
+
+<div class="border rounded p-2 mb-2" style="height:300px;overflow-y:auto;" @ref="_messageListRef">
+    @foreach (var message in _messages)
+    {
+        <div class="mb-1">
+            <strong>@message.SenderUserId</strong>
+            <span class="text-muted small">@message.SentAtUtc.ToLocalTime().ToString("t")</span>
+            @if (message.DeliveredPeerToPeer)
+            {
+                <span class="badge bg-success ms-1" title="Delivered directly peer-to-peer via WebRTC">P2P</span>
+            }
+            <div>@message.Body</div>
+        </div>
+    }
+</div>
+
+<div class="input-group">
+    <input class="form-control" @bind="_draftMessage" @bind:event="oninput"
+           @onkeydown="OnKeyDown" placeholder="Type a message..." />
+    <button class="btn btn-primary" @onclick="SendAsync" disabled="@(_connectionState == "connecting")">Send</button>
+</div>
+
+@code {
+    [Parameter] public Guid ConversationId { get; set; }
+
+    /// <summary>
+    /// Placeholder for the current user's id — this app does not yet have an
+    /// OIDC login flow wired up (see RainShineStore.ServiceDefaults'
+    /// AddDefaultOpenIdConnectAuthentication, used by Webhooks.Web). Once auth
+    /// is added, replace this with the authenticated user's "sub" claim and
+    /// wire GetAccessToken() below to the real access token
+    /// (HttpContext.GetTokenAsync("access_token")).
+    /// </summary>
+    [Parameter] public string CurrentUserId { get; set; } = "anonymous";
+
+    private readonly List<ChatMessageDto> _messages = [];
+    private string _draftMessage = string.Empty;
+    private string _connectionState = "connecting";
+    private ElementReference _messageListRef;
+    private IJSObjectReference? _module;
+    private IJSObjectReference? _chatHandle;
+    private DotNetObjectReference<Chat>? _dotNetRef;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var chatApiClient = HttpClientFactory.CreateClient("ChatApi");
+
+        var history = await chatApiClient.GetFromJsonAsync<List<ChatMessageDto>>(
+            $"api/chat/conversations/{ConversationId}/messages");
+        if (history is not null)
+        {
+            _messages.AddRange(history);
+        }
+
+        var iceCredential = await chatApiClient.GetFromJsonAsync<IceServerCredentialDto>("api/chat/turncredentials");
+        var iceServers = iceCredential is null
+            ? []
+            : iceCredential.Urls.Select(url => new { urls = url, username = iceCredential.Username, credential = iceCredential.Credential }).ToArray<object>();
+
+        _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/chat-client.js");
+        _dotNetRef = DotNetObjectReference.Create(this);
+
+        var hubUrl = new Uri(chatApiClient.BaseAddress!, "/hubs/chat").ToString();
+        _chatHandle = await _module.InvokeAsync<IJSObjectReference>(
+            "connect", hubUrl, ConversationId, iceServers, _dotNetRef);
+    }
+
+    private async Task OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            await SendAsync();
+        }
+    }
+
+    private async Task SendAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_draftMessage) || _module is null || _chatHandle is null)
+        {
+            return;
+        }
+
+        await _module.InvokeVoidAsync("send", _chatHandle, _draftMessage, CurrentUserId);
+
+        _messages.Add(new ChatMessageDto(Guid.NewGuid(), CurrentUserId, _draftMessage, DateTimeOffset.UtcNow, false));
+        _draftMessage = string.Empty;
+        StateHasChanged();
+    }
+
+    [JSInvokable]
+    public Task<string> GetAccessToken()
+    {
+        // TODO: return the real bearer token once OIDC auth is wired into this
+        // app (see remarks on CurrentUserId above). ChatHub is [Authorize], so
+        // the SignalR connection will be rejected until this returns a valid
+        // Identity-issued JWT with the "sub" claim matching CurrentUserId.
+        return Task.FromResult(string.Empty);
+    }
+
+    [JSInvokable]
+    public void OnMessageReceived(string senderUserId, string body, DateTimeOffset sentAtUtc, bool deliveredPeerToPeer)
+    {
+        _messages.Add(new ChatMessageDto(Guid.NewGuid(), senderUserId, body, sentAtUtc, deliveredPeerToPeer));
+        StateHasChanged();
+    }
+
+    [JSInvokable]
+    public void OnPeerJoined(string userId) => StateHasChanged();
+
+    [JSInvokable]
+    public void OnPeerLeft(string userId) => StateHasChanged();
+
+    [JSInvokable]
+    public void OnConnectionStateChanged(string state)
+    {
+        _connectionState = state;
+        StateHasChanged();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is not null && _chatHandle is not null)
+        {
+            await _module.InvokeVoidAsync("disconnect", _chatHandle);
+        }
+
+        if (_module is not null)
+        {
+            await _module.DisposeAsync();
+        }
+
+        _dotNetRef?.Dispose();
+    }
+}

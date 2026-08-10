@@ -1,0 +1,39 @@
+# Coturn configuration for RainShineStore WebRTC chat (STUN + TURN relay).
+# Values in ${...} are placeholders — the actual values are substituted by
+# infra/coturn/generate-config.ps1 from infra/coturn/.env before deployment.
+# Do not put real secrets directly in this file if it is committed to source
+# control; keep secrets in the untracked .env file instead.
+
+listening-port=3478
+tls-listening-port=5349
+
+# External/relay ports must match the range published in docker-compose.yml
+min-port=49152
+max-port=49252
+
+# Public IP/hostname of this TURN server as seen by clients (set to your
+# server's public IP or DNS name, e.g. turn.rainshine.it)
+external-ip=${COTURN_EXTERNAL_IP}
+realm=${COTURN_REALM}
+
+# Shared-secret (time-limited credential) auth: the Chat.Api backend mints
+# short-lived username/password pairs derived from this secret via the
+# turn REST API convention (see RFC draft-uberti-behave-turn-rest). This
+# avoids storing long-lived per-user TURN credentials.
+use-auth-secret
+static-auth-secret=${COTURN_STATIC_AUTH_SECRET}
+
+# Only allow relaying for UDP/TCP, disable insecure/legacy features
+no-multicast-peers
+no-cli
+fingerprint
+stale-nonce=600
+
+# TLS certs (optional but recommended for TURNS on 5349); mount your cert
+# into ./certs and uncomment below
+# cert=/etc/coturn/certs/fullchain.pem
+# pkey=/etc/coturn/certs/privkey.pem
+
+# Logging
+log-file=stdout
+verbose

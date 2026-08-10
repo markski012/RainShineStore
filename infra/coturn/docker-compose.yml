@@ -1,0 +1,36 @@
+version: "3.8"
+
+# Standalone Coturn TURN/STUN server for RainShineStore's WebRTC chat feature
+# (client-to-client and client-to-support live chat data channels).
+#
+# This is intentionally kept separate from the Aspire AppHost (which only
+# orchestrates the .NET services for local development). Coturn is a piece of
+# always-on network infrastructure, so it is deployed here as its own
+# container next to the natively-installed RabbitMQ and MinIO services on the
+# production Windows Server.
+#
+# Usage:
+#   1. Copy .env.example to .env and fill in real values.
+#   2. docker compose --env-file .env up -d
+#
+# Requires: Docker Desktop (Windows) with WSL2 backend, or Docker Engine.
+services:
+  coturn:
+    image: coturn/coturn:4.6
+    container_name: rainshine-coturn
+    restart: unless-stopped
+    # NOTE: Docker Desktop on Windows does not support network_mode: host, so
+    # every TURN/STUN listening and relay port must be published explicitly.
+    ports:
+      - "3478:3478/tcp"
+      - "3478:3478/udp"
+      - "5349:5349/tcp"
+      - "5349:5349/udp"
+      - "49152-49252:49152-49252/udp" # relay port range, keep small to avoid publishing thousands of ports
+    volumes:
+      - ./turnserver.generated.conf:/etc/coturn/turnserver.conf:ro
+      - coturn-certs:/etc/coturn/certs:ro
+    command: ["-c", "/etc/coturn/turnserver.conf"]
+
+volumes:
+  coturn-certs:

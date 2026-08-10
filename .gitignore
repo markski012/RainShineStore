@@ -361,3 +361,8 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Infra secrets/generated files (Coturn, RabbitMQ, MinIO)
+infra/**/.env
+infra/coturn/turnserver.generated.conf
+infra/coturn/certs/
+

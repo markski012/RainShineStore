@@ -10,6 +10,17 @@ builder.AddServiceDefaults();
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+// Chat.Api client — powers the client-to-client / client-to-support live chat
+// feature (WebRTC signaling + TURN credential minting + message history).
+// Uses Aspire service discovery ("https+http://chat-api") so no hardcoded
+// base address is needed in dev; falls back to ChatApi:BaseUrl in production
+// (see appsettings.Production.json).
+builder.Services.AddHttpClient("ChatApi", client =>
+{
+    var baseUrl = builder.Configuration["ChatApi:BaseUrl"] ?? "https+http://chat-api";
+    client.BaseAddress = new Uri(baseUrl);
+});
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())

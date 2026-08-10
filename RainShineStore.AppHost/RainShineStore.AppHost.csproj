@@ -17,6 +17,7 @@
     <ProjectReference Include="..\RSSBEServer\Admin.Api\Admin.Api.csproj" />
     <ProjectReference Include="..\RSSBEServer\Basket.Api\Basket.Api.csproj" />
     <ProjectReference Include="..\RSSBEServer\Catalog.Api\Catalog.Api.csproj" />
+    <ProjectReference Include="..\RSSBEServer\Chat.Api\Chat.Api.csproj" />
     <ProjectReference Include="..\RSSBEServer\Delivery.Api\Delivery.Api.csproj" />
     <ProjectReference Include="..\RSSBEServer\GatewayService.Api\GatewayService.Api.csproj" />
     <ProjectReference Include="..\RSSBEServer\IdentityService.Api\IdentityService.Api.csproj" />
@@ -33,7 +34,6 @@
 	  <PackageReference Include="Aspire.Hosting.JavaScript" Version="13.4.6" />
 	  <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="13.4.6" />
 	  <PackageReference Include="CommunityToolkit.Aspire.Hosting.Minio" Version="13.4.0" />
-	  <PackageReference Include="Aspire.Hosting.SqlServer" Version="13.4.6" />
 	  <PackageReference Include="Aspire.Hosting.Redis" Version="13.4.6" />
 	  <PackageReference Include="CommunityToolkit.Aspire.Hosting.PapercutSmtp" Version="13.4.0" />
   </ItemGroup>

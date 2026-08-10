@@ -3,25 +3,25 @@ using RainShineStore.AppHost;
 var builder = DistributedApplication.CreateBuilder(args);
 builder.AddForwardedHeaders();
 
-// RabbitMQ for event messaging - local dev runs in Docker container
-var rabbitMq = builder.AddRabbitMQ("eventbus")
-    .WithLifetime(ContainerLifetime.Persistent)
-    .WithManagementPlugin()
-    .WithDataVolume("rabbitmq-data");
+// RabbitMQ: connects directly to a natively-installed RabbitMQ instance
+// instead of provisioning a Docker container, matching the SQL Server
+// connection-string pattern below. The connection string is resolved from
+// configuration (see ConnectionStrings:eventbus in appsettings.Development.json).
+var rabbitMq = builder.AddConnectionString("eventbus");
 
 var redis = builder.AddRedis("redis");
 
-var sqlServer = builder.AddSqlServer("sql")
-    .WithLifetime(ContainerLifetime.Persistent)
-    .WithDataVolume("sqlserver-data");
-
-var catalogDb = sqlServer.AddDatabase("catalogdb");
-var orderDb = sqlServer.AddDatabase("orderingdb");
-var webhooksDb = sqlServer.AddDatabase("webhooksdb");
+// SQL Server: connects directly to the local RSMITSQL named instance instead of
+// provisioning a Docker SQL Server container. Connection strings are resolved
+// from configuration (see ConnectionStrings in appsettings.Development.json).
 // Resource name "admindb" maps to the real "RsstorEntities" database used in production.
-var adminDb = sqlServer.AddDatabase("admindb", "RsstorEntities");
-var deliveryDb = sqlServer.AddDatabase("deliverydb");
-var identityDb = sqlServer.AddDatabase("identitydb");
+var catalogDb = builder.AddConnectionString("catalogdb");
+var orderDb = builder.AddConnectionString("orderingdb");
+var webhooksDb = builder.AddConnectionString("webhooksdb");
+var chatDb = builder.AddConnectionString("chatdb");
+var adminDb = builder.AddConnectionString("admindb");
+var deliveryDb = builder.AddConnectionString("deliverydb");
+var identityDb = builder.AddConnectionString("identitydb");
 
 var storageBaseUrl = builder.Configuration["CloudStorage:BaseUrl"];
 var storageBucketName = builder.Configuration["CloudStorage:BucketName"] ?? "rainshine-products";
@@ -32,7 +32,6 @@ var launchProfileName = ShouldUseHttpForEndpoints() ? "http" : "https";
 // In production the deployed https://auth.rsmits.it is used instead.
 var identityApi = builder.AddProject<Projects.IdentityService_Api>("identity-api")
     .WithReference(identityDb)
-    .WaitFor(identityDb)
     .WithHttpHealthCheck("/health/ready");
 
 var identityEndpoint = identityApi.GetEndpoint(launchProfileName);
@@ -43,42 +42,54 @@ var apiService = builder.AddProject<Projects.RainShineStore_ApiService>("apiserv
 var basketApi = builder.AddProject<Projects.Basket_Api>("basket-api")
     .WithReference(rabbitMq)
     .WithReference(redis)
-    .WaitFor(rabbitMq)
     .WithEnvironment("Identity__Url", identityEndpoint);
 
 var catalogApi = builder.AddProject<Projects.Catalog_Api>("catalog-api")
-    .WithReference(rabbitMq).WaitFor(rabbitMq)
-    .WithReference(catalogDb).WaitFor(catalogDb)
+    .WithReference(rabbitMq)
+    .WithReference(catalogDb)
     .WithHttpHealthCheck("/health/ready")
     .WithEnvironment("CloudStorage__BaseUrl", storageBaseUrl)
     .WithEnvironment("CloudStorage__BucketName", storageBucketName)
     .WithEnvironment("Identity__Url", identityEndpoint);
 
 var searchServiceApi = builder.AddProject<Projects.SearchService_Api>("searchservice-api")
-    .WithReference(rabbitMq).WaitFor(rabbitMq)
+    .WithReference(rabbitMq)
     .WithReference(catalogApi)
     .WithHttpHealthCheck("/health")
     .WithEnvironment("Identity__Url", identityEndpoint);
 
 var orderingApi = builder.AddProject<Projects.Ordering_Api>("ordering-api")
-    .WithReference(rabbitMq).WaitFor(rabbitMq)
-    .WithReference(orderDb).WaitFor(orderDb)
+    .WithReference(rabbitMq)
+    .WithReference(orderDb)
     .WithHttpHealthCheck("/health")
     .WithEnvironment("Identity__Url", identityEndpoint);
 
 var adminApi = builder.AddProject<Projects.Admin_Api>("admin-api")
-    .WithReference(rabbitMq).WaitFor(rabbitMq)
-    .WithReference(adminDb).WaitFor(adminDb)
+    .WithReference(rabbitMq)
+    .WithReference(adminDb)
     .WithEnvironment("Identity__Url", identityEndpoint);
+
+// ── Chat — WebRTC signaling + text-chat history for client-to-client and
+// client-to-support live chat. Uses the standalone Coturn TURN/STUN server
+// (see infra/coturn/) for NAT traversal between peers' browsers.
+var chatApi = builder.AddProject<Projects.Chat_Api>("chat-api")
+    .WithReference(chatDb)
+    .WithHttpHealthCheck("/health")
+    .WithEnvironment("Identity__Url", identityEndpoint)
+    .WithEnvironment("Coturn__Realm", builder.Configuration["Coturn:Realm"])
+    .WithEnvironment("Coturn__StaticAuthSecret", builder.Configuration["Coturn:StaticAuthSecret"])
+    .WithEnvironment("Coturn__Urls__0", builder.Configuration["Coturn:Urls:0"])
+    .WithEnvironment("Coturn__Urls__1", builder.Configuration["Coturn:Urls:1"]);
 
 var adminWeb = builder.AddProject<Projects.Admin_Web>("admin-web")
     .WithReference(adminApi)
+    .WithReference(chatApi)
     .WithEnvironment("Identity__BaseUrl", identityEndpoint)
     .WithExternalHttpEndpoints();
 
 var deliveryApi = builder.AddProject<Projects.Delivery_Api>("delivery-api")
-    .WithReference(rabbitMq).WaitFor(rabbitMq)
-    .WithReference(deliveryDb).WaitFor(deliveryDb)
+    .WithReference(rabbitMq)
+    .WithReference(deliveryDb)
     .WithEnvironment("Identity__Url", identityEndpoint);
 
 var driverWeb = builder.AddProject<Projects.Driver_Web>("driver-web")
@@ -99,13 +110,14 @@ var rainshineWeb = builder.AddProject<Projects.RainShineStore_Web>("webfrontend"
     .WithReference(basketApi)
     .WithReference(orderingApi)
     .WithReference(searchServiceApi).WaitFor(searchServiceApi)
+    .WithReference(chatApi)
     .WithEnvironment("Identity__BaseUrl", identityEndpoint)
     .WithExternalHttpEndpoints();
 
 // ── Webhooks ──────────────────────────────────────────────────────────────────
 var webhooksApi = builder.AddProject<Projects.Webhooks_Api>("webhooks-api")
-    .WithReference(rabbitMq).WaitFor(rabbitMq)
-    .WithReference(webhooksDb).WaitFor(webhooksDb)
+    .WithReference(rabbitMq)
+    .WithReference(webhooksDb)
     .WithEnvironment("IdentityUrl", identityEndpoint)
     .WithEnvironment("WebhookSecurity__AllowPrivateWebhookUrls", "true")
     .WithEnvironment("WebhookSecurity__RequireHttpsCallbackUrls", "false")
