@@ -18,7 +18,8 @@ var sqlServer = builder.AddSqlServer("sql")
 var catalogDb = sqlServer.AddDatabase("catalogdb");
 var orderDb = sqlServer.AddDatabase("orderingdb");
 var webhooksDb = sqlServer.AddDatabase("webhooksdb");
-var adminDb = sqlServer.AddDatabase("admindb");
+// Resource name "admindb" maps to the real "RsstorEntities" database used in production.
+var adminDb = sqlServer.AddDatabase("admindb", "RsstorEntities");
 var deliveryDb = sqlServer.AddDatabase("deliverydb");
 var identityDb = sqlServer.AddDatabase("identitydb");
 
