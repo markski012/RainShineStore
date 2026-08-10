@@ -8,6 +8,10 @@
   </PropertyGroup>
 
 	<ItemGroup>
+		<Protobuf Include="Protos\basket.proto" GrpcServices="Client" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.10" />
 		<PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.10" />
 		<PackageReference Include="Grpc.Net.Client" Version="2.83.0" />
@@ -23,6 +27,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\RainShineStore.ServiceDefaults\RainShineStore.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Protos\" />
   </ItemGroup>
 
 </Project>

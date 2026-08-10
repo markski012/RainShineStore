@@ -42,7 +42,7 @@ internal static class MigrateDbContextExtensions
 
             using var activity = ActivitySource.StartActivity($"Migration operation {typeof(TContext).Name}");
 
-            try
+            try  
             {
                 logger.LogInformation("Migrating database associated with context {DbContextName}", typeof(TContext).Name);
 

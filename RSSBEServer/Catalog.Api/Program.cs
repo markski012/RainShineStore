@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using RainShineStore.Catalog.Api.Apis;
 using RainShineStore.Catalog.Api.Extensions;
 using RainShineStore.ServiceDefaults;
 
@@ -8,10 +10,6 @@ builder.AddApplicationServices();
 builder.AddDefaultAuthentication();
 builder.Services.AddProblemDetails();
 // Add services to the container.
-
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
 
 builder.Services.AddCors(options =>
 {
@@ -33,16 +31,29 @@ builder.AddDefaultOpenApi(withApiVersioning);
 
 var app = builder.Build();
 
-app.MapDefaultEndpoints();
+app.UseStatusCodePages();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
+app.UseCors("DevelopmentPolicy");
+app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllers();
+app.NewVersionedApi("Catalog")
+   .MapCatalogApiV1();
 
+app.MapGet("/health", () => Results.Ok(new { status = "Healthy" }))
+   .AllowAnonymous();
+
+app.MapHealthChecks("/alive", new HealthCheckOptions
+{
+Predicate = check => check.Tags.Contains("live")
+}).AllowAnonymous();
+
+app.MapHealthChecks("/health/ready", new HealthCheckOptions
+{
+Predicate = check => check.Tags.Contains("ready")
+}).AllowAnonymous();
+
+app.UseDefaultOpenApi();
 app.Run();
+
+public partial class Program { }

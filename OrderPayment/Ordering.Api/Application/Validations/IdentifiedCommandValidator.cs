@@ -1,0 +1,18 @@
+﻿using FluentValidation;
+using RainShineStore.Ordering.Api.Application.Commands;
+
+namespace RainShineStore.Ordering.Api.Application.Validations
+{
+    public class IdentifiedCommandValidator : AbstractValidator<IdentifiedCommand<CreateOrderCommand, int>>
+    {
+        public IdentifiedCommandValidator(ILogger<IdentifiedCommandValidator> logger)
+        {
+            RuleFor(command => command.Id).NotEmpty();
+
+            if (logger.IsEnabled(LogLevel.Trace))
+            {
+                logger.LogTrace("INSTANCE CREATED - {ClassName}", GetType().Name);
+            }
+        }
+    }
+}
