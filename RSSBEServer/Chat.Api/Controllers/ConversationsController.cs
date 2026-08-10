@@ -1,4 +1,5 @@
 ﻿using System.Security.Claims;
+using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -14,6 +15,7 @@ public record ConversationSummary(Guid Id, ConversationKind Kind, DateTimeOffset
 public record ChatMessageDto(Guid Id, string SenderUserId, string Body, DateTimeOffset SentAtUtc, bool DeliveredPeerToPeer);
 
 [ApiController]
+[ApiVersion("1.0")]
 [Authorize]
 [Route("api/chat/conversations")]
 public class ConversationsController(ChatDbContext dbContext) : ControllerBase

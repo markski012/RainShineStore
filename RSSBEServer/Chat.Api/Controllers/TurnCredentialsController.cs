@@ -1,4 +1,5 @@
 ﻿using System.Security.Claims;
+using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RainShineStore.Chat.Api.Services;
@@ -6,6 +7,7 @@ using RainShineStore.Chat.Api.Services;
 namespace RainShineStore.Chat.Api.Controllers;
 
 [ApiController]
+[ApiVersion("1.0")]
 [Authorize]
 [Route("api/chat/[controller]")]
 public class TurnCredentialsController(TurnCredentialService turnCredentialService) : ControllerBase

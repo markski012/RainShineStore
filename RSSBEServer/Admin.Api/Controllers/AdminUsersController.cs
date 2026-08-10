@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Asp.Versioning;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RainShineStore.Admin.Domain;
 using RainShineStore.Admin.Infrastructure;
@@ -6,6 +7,7 @@ using RainShineStore.Admin.Infrastructure;
 namespace RainShineStore.Admin.Api.Controllers;
 
 [ApiController]
+[ApiVersion("1.0")]
 [Route("api/admin/[controller]")]
 public class AdminUsersController(AdminDbContext dbContext) : ControllerBase
 {

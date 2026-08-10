@@ -129,23 +129,30 @@ var webhooksClient = builder.AddProject<Projects.Webhooks_Web>("webhooks-web")
     .WithEnvironment("WebhookClientOptions__ValidateToken", "true")
     .WithExternalHttpEndpoints();
 
-// CallBackUrl = the webhooksclient's own base URL (used as OIDC SignedOutRedirectUri)
-webhooksClient.WithEnvironment("CallBackUrl", webhooksClient.GetEndpoint(launchProfileName));
+// CallBackUrl = the webhooksclient's own base URL (used as OIDC SignedOutRedirectUri).
+// Webhooks.Web only defines an "http" launch profile (no "https"), so use "http"
+// explicitly rather than launchProfileName - requesting a nonexistent "https"
+// endpoint here would make DCP fail to resolve this env var and send
+// webhooks-web straight to FailedToStart before its process is even launched.
+webhooksClient.WithEnvironment("CallBackUrl", webhooksClient.GetEndpoint("http"));
 
 // ── IdentityService: client redirect URI base URLs ────────────────────────────
 // NOTE: Injecting endpoint references from other services creates circular
 // dependency issues in DCP (especially when a service lacks the requested
 // launch profile). Use the Aspire-allocated URLs for services that have a
 // matching profile; fall back to static config for those that don't.
+// Admin.Web, Driver.Web and Webhooks.Web only define an "http" launch profile
+// (no "https"). Requesting a nonexistent-profile endpoint here would make DCP
+// fail to resolve identity-api's environment variables, sending identity-api
+// straight to FailedToStart before its process is even launched - so only the
+// *Https variant is set for services (RainShineStore.Web) that actually have
+// an "https" profile.
 identityApi
     .WithEnvironment("Clients__WebApp__BaseUrl", rainshineWeb.GetEndpoint("http"))
     .WithEnvironment("Clients__WebApp__BaseUrlHttps", rainshineWeb.GetEndpoint("https"))
     .WithEnvironment("Clients__AdminWeb__BaseUrl", adminWeb.GetEndpoint("http"))
-    .WithEnvironment("Clients__AdminWeb__BaseUrlHttps", adminWeb.GetEndpoint("https"))
     .WithEnvironment("Clients__DriverWeb__BaseUrl", driverWeb.GetEndpoint("http"))
-    .WithEnvironment("Clients__DriverWeb__BaseUrlHttps", driverWeb.GetEndpoint("https"))
-    .WithEnvironment("Clients__WebhooksClient__BaseUrl", webhooksClient.GetEndpoint("http"))
-    .WithEnvironment("Clients__WebhooksClient__BaseUrlHttps", webhooksClient.GetEndpoint("https"));
+    .WithEnvironment("Clients__WebhooksClient__BaseUrl", webhooksClient.GetEndpoint("http"));
 
 static bool ShouldUseHttpForEndpoints()
 {

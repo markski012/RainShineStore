@@ -10,6 +10,9 @@ builder.AddServiceDefaults();
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+// Required by app.UseOutputCache() below.
+builder.Services.AddOutputCache();
+
 // Chat.Api client — powers the client-to-client / client-to-support live chat
 // feature (WebRTC signaling + TURN credential minting + message history).
 // Uses Aspire service discovery ("https+http://chat-api") so no hardcoded

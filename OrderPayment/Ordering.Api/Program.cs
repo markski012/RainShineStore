@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using RainShineStore.Ordering.Api.Apis;
 using RainShineStore.Ordering.Api.Extensions;
 using RainShineStore.ServiceDefaults;
@@ -27,14 +26,6 @@ app.NewVersionedApi("Ordering")
 
 app.NewVersionedApi("Payment")
    .MapPaymentApiV1();
-
-app.MapGet("/health", () => Results.Ok(new { status = "Healthy" }))
-   .AllowAnonymous();
-
-app.MapHealthChecks("/health/ready", new HealthCheckOptions
-{
-    Predicate = check => check.Tags.Contains("ready")
-}).AllowAnonymous();
 
 app.UseDefaultOpenApi();
 app.Run();

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Asp.Versioning;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RainShineStore.Delivery.Domain;
 using RainShineStore.Delivery.Infrastructure;
@@ -6,6 +7,7 @@ using RainShineStore.Delivery.Infrastructure;
 namespace RainShineStore.Delivery.Api.Controllers;
 
 [ApiController]
+[ApiVersion("1.0")]
 [Route("api/delivery/[controller]")]
 public class DeliveriesController(DeliveryDbContext dbContext) : ControllerBase
 {
