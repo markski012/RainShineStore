@@ -1,4 +1,8 @@
-﻿namespace RainShineStore.Ordering.Api.Application.Queries
+﻿using Microsoft.EntityFrameworkCore;
+using RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate;
+using RainShineStore.Ordering.Infrastructure;
+
+namespace RainShineStore.Ordering.Api.Application.Queries
 {
     public class OrderQueries(OrderingContext context)
     : IOrderQueries

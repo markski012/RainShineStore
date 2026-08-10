@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using RainShineStore.Ordering.Domain.AggregatesModel.BuyerAggregate;
 using System;
 using System.Collections.Generic;
 using System.Text;

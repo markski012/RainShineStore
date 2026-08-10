@@ -1,4 +1,7 @@
-﻿namespace RainShineStore.Ordering.Infrastructure
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
+
+namespace RainShineStore.Ordering.Infrastructure
 {
     public class OrderingContextFactory : IDesignTimeDbContextFactory<OrderingContext>
     {

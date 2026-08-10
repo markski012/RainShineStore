@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using RainShineStore.Ordering.Domain.Exceptions;
+using RainShineStore.Ordering.Domain.SeedWork;
+using System.ComponentModel.DataAnnotations;
 
 namespace RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate
 {

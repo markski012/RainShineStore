@@ -1,4 +1,5 @@
 ﻿using RainShineStore.EventBus.Events;
+using RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate;
 
 namespace RainShineStore.Ordering.Api.Application.IntegrationEvents.Events
 {

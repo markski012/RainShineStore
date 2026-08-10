@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http.HttpResults;
+using RainShineStore.Ordering.Api.Application.Queries;
+using RainShineStore.Ordering.Api.Infrastructure.Services;
 using Stripe;
 
 namespace RainShineStore.Ordering.Api.Apis

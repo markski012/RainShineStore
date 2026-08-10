@@ -1,4 +1,8 @@
-﻿namespace RainShineStore.Ordering.Infrastructure.Repositories
+﻿using Microsoft.EntityFrameworkCore;
+using RainShineStore.Ordering.Domain.AggregatesModel.BuyerAggregate;
+using RainShineStore.Ordering.Domain.SeedWork;
+
+namespace RainShineStore.Ordering.Infrastructure.Repositories
 {
     public class BuyerRepository
     : IBuyerRepository

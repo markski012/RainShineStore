@@ -1,6 +1,12 @@
 ﻿using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using RainShineStore.EventBus.Extensions;
+using OrderQueryResult = RainShineStore.Ordering.Api.Application.Queries.Order;
+using RainShineStore.Ordering.Api.Application.Commands;
+using RainShineStore.Ordering.Api.Application.Models;
+using RainShineStore.Ordering.Api.Application.Queries;
+using RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate;
 
 namespace RainShineStore.Ordering.Api.Apis
 {
@@ -229,7 +235,7 @@ namespace RainShineStore.Ordering.Api.Apis
         public static async Task<Results<Ok, BadRequest<string>, NotFound>> AdminSetOrderStatusAsync(
             AdminSetStatusRequest request,
             IOrderRepository orderRepository,
-            eRSMITS.Ordering.Infrastructure.OrderingContext orderingContext,
+            RainShineStore.Ordering.Infrastructure.OrderingContext orderingContext,
             ILogger<IOrderRepository> logger)
         {
             var order = await orderRepository.GetAsync(request.OrderNumber);
@@ -237,7 +243,7 @@ namespace RainShineStore.Ordering.Api.Apis
 
             try
             {
-                if (!Enum.TryParse<eRSMITS.Ordering.Domain.AggregatesModel.OrderAggregate.OrderStatus>(
+                if (!Enum.TryParse<RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate.OrderStatus>(
                     request.TargetStatus, out var targetStatus))
                 {
                     return TypedResults.BadRequest($"Unknown status: {request.TargetStatus}");

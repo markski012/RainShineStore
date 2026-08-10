@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using RainShineStore.EventBus.Abstractions;
+using RainShineStore.EventBus.Extensions;
 using RainShineStore.Ordering.Api.Application.Commands;
 using RainShineStore.Ordering.Api.Application.IntegrationEvents.Events;
 

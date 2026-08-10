@@ -1,4 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate;
+using RainShineStore.Ordering.Domain.SeedWork;
 
 namespace RainShineStore.Ordering.Infrastructure.Repositories
 {

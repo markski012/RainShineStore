@@ -1,14 +1,24 @@
 ﻿using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using RainShineStore.EventBus.Abstractions;
+using RainShineStore.EventBus.Extensions;
 using RainShineStore.IntegrationEventLogEF.Services;
 using RainShineStore.Ordering.Api.Application.Behaviors;
 using RainShineStore.Ordering.Api.Application.Commands;
 using RainShineStore.Ordering.Api.Application.IntegrationEvents;
 using RainShineStore.Ordering.Api.Application.IntegrationEvents.EventHandling;
 using RainShineStore.Ordering.Api.Application.IntegrationEvents.Events;
+using RainShineStore.Ordering.Api.Infrastructure;
+using RainShineStore.Ordering.Api.Infrastructure.Services;
+using RainShineStore.Ordering.Infrastructure;
 using RainShineStore.ServiceDefaults;
-using Stripe;
+using RainShineStore.EventBusRabbitMQ;
+using RainShineStore.Ordering.Api.Application.Validations;
+using RainShineStore.Ordering.Api.Application.Queries;
+using RainShineStore.Ordering.Infrastructure.Repositories;
+using RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate;
+using RainShineStore.Ordering.Infrastructure.Idempotency;
+using RainShineStore.Ordering.Domain.AggregatesModel.BuyerAggregate;
 
 namespace RainShineStore.Ordering.Api.Extensions
 {
@@ -71,7 +81,7 @@ namespace RainShineStore.Ordering.Api.Extensions
                 c.Timeout = TimeSpan.FromSeconds(10);
                 c.BaseAddress = new Uri("https://www.google.com");
             });
-            services.AddScoped<eRSMITS.Ordering.Api.Infrastructure.Services.RecaptchaService>();
+            services.AddScoped<RainShineStore.Ordering.Api.Infrastructure.Services.RecaptchaService>();
         }
 
         private static void AddEventBusSubscriptions(this IEventBusBuilder eventBus)

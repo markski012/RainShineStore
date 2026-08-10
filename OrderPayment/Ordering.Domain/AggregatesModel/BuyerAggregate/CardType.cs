@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using RainShineStore.Ordering.Domain.SeedWork;
 
 namespace RainShineStore.Ordering.Domain.AggregatesModel.BuyerAggregate
 {

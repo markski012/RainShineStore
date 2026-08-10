@@ -1,4 +1,6 @@
-﻿namespace RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate
+﻿using RainShineStore.Ordering.Domain.SeedWork;
+
+namespace RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate
 {
     public class Address : ValueObject
     {

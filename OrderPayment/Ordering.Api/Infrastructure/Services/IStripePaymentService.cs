@@ -1,4 +1,6 @@
-﻿namespace RainShineStore.Ordering.Api.Infrastructure.Services
+﻿using Stripe;
+
+namespace RainShineStore.Ordering.Api.Infrastructure.Services
 {
     public interface IStripePaymentService
     {

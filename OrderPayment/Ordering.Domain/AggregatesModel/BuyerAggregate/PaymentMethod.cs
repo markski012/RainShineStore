@@ -1,7 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using RainShineStore.Ordering.Domain.Exceptions;
+using RainShineStore.Ordering.Domain.SeedWork;
 using System.ComponentModel.DataAnnotations;
-using System.Text;
 
 namespace RainShineStore.Ordering.Domain.AggregatesModel.BuyerAggregate
 {

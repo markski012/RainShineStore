@@ -1,4 +1,6 @@
-﻿namespace RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate
+﻿using RainShineStore.Ordering.Domain.SeedWork;
+
+namespace RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate
 {
     //This is just the RepositoryContracts or Interface defined at the Domain Layer
     //as requisite for the Order Aggregate

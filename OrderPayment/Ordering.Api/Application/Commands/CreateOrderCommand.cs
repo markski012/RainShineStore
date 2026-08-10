@@ -9,9 +9,9 @@
     // http://blog.gauffin.org/2012/06/griffin-container-introducing-command-support/
     // https://docs.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/how-to-implement-a-lightweight-class-with-auto-implemented-properties
 
-    using eRSMITS.Ordering.Api.Application.Models;
-    using eRSMITS.Ordering.Api.Extensions;
     using MediatR;
+    using RainShineStore.Ordering.Api.Application.Models;
+    using RainShineStore.Ordering.Api.Extensions;
     using System.Runtime.Serialization;
 
     [DataContract]

@@ -9,15 +9,14 @@
 	<RootNamespace>RainShineStore.Tests</RootNamespace>
   </PropertyGroup>
 
-  <PropertyGroup>
-    <EnableMSTestRunner>true</EnableMSTestRunner>
-    <OutputType>Exe</OutputType>
-  </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.Testing" Version="13.2.4" />
     <PackageReference Include="MessagePack" Version="2.5.302" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.4.0" />
     <PackageReference Include="MSTest" Version="4.3.3" />
+    <PackageReference Include="MSTest.TestAdapter" Version="4.3.3" />
+    <PackageReference Include="MSTest.TestFramework" Version="4.3.3" />
+    <PackageReference Include="MSTest.Analyzers" Version="4.3.3" />
   </ItemGroup>
 
   <ItemGroup>

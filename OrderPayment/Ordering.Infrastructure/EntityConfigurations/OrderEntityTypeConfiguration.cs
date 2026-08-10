@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using RainShineStore.Ordering.Domain.AggregatesModel.BuyerAggregate;
+using RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate;
 
 namespace RainShineStore.Ordering.Infrastructure.EntityConfigurations
 {

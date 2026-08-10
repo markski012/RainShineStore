@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using RainShineStore.Ordering.Api.Application.Models;
 
 namespace RainShineStore.Ordering.Api.Application.Commands
 {

@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using MediatR;
 using RainShineStore.EventBus.Extensions;
+using RainShineStore.Ordering.Domain.Exceptions;
 
 namespace RainShineStore.Ordering.Api.Application.Behaviors
 {

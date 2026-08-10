@@ -1,4 +1,6 @@
-﻿namespace RainShineStore.Ordering.Api.Extensions
+﻿using RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate;
+
+namespace RainShineStore.Ordering.Api.Extensions
 {
     internal static partial class OrderingApiTrace
     {

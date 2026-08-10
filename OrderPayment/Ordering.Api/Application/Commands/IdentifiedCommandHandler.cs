@@ -1,4 +1,6 @@
 ﻿using MediatR;
+using RainShineStore.EventBus.Extensions;
+using RainShineStore.Ordering.Infrastructure.Idempotency;
 
 namespace RainShineStore.Ordering.Api.Application.Commands
 {

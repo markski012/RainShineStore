@@ -1,5 +1,6 @@
 ﻿using MediatR;
-using Stripe.Climate;
+using RainShineStore.Ordering.Api.Extensions;
+using OrderAggregate = RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate;
 
 namespace RainShineStore.Ordering.Api.Application.Commands
 {
@@ -8,7 +9,7 @@ namespace RainShineStore.Ordering.Api.Application.Commands
     {
         public Task<OrderDraftDTO> Handle(CreateOrderDraftCommand message, CancellationToken cancellationToken)
         {
-            var order = Order.NewDraft();
+            var order = OrderAggregate.Order.NewDraft();
             var orderItems = message.Items.Select(i => i.ToOrderItemDTO());
             foreach (var item in orderItems)
             {
@@ -24,7 +25,7 @@ namespace RainShineStore.Ordering.Api.Application.Commands
         public IEnumerable<OrderItemDTO> OrderItems { get; init; }
         public decimal Total { get; init; }
 
-        public static OrderDraftDTO FromOrder(Order order)
+        public static OrderDraftDTO FromOrder(OrderAggregate.Order order)
         {
             return new OrderDraftDTO()
             {

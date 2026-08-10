@@ -1,6 +1,8 @@
 ﻿using RainShineStore.OrderProcessor.Events;
 using System.Text.Json.Serialization;
 using RainShineStore.EventBusRabbitMQ;
+using RainShineStore.OrderProcessor.Services;
+using RainShineStore.EventBus.Extensions;
 
 namespace RainShineStore.OrderProcessor.Extensions
 {

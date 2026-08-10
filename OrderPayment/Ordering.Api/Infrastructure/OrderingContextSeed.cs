@@ -1,4 +1,6 @@
-﻿using RainShineStore.Ordering.Api.Application.Queries;
+using RainShineStore.Ordering.Domain.AggregatesModel.BuyerAggregate;
+using RainShineStore.Ordering.Domain.SeedWork;
+using RainShineStore.Ordering.Infrastructure;
 
 namespace RainShineStore.Ordering.Api.Infrastructure
 {

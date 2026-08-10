@@ -1,6 +1,7 @@
 ﻿using RainShineStore.EventBus.Abstractions;
 using RainShineStore.EventBus.Events;
 using RainShineStore.IntegrationEventLogEF.Services;
+using RainShineStore.Ordering.Infrastructure;
 
 namespace RainShineStore.Ordering.Api.Application.IntegrationEvents
 {

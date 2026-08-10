@@ -1,5 +1,8 @@
 ﻿using MediatR;
+using Microsoft.EntityFrameworkCore;
 using RainShineStore.EventBus.Extensions;
+using RainShineStore.Ordering.Api.Application.IntegrationEvents;
+using RainShineStore.Ordering.Infrastructure;
 
 namespace RainShineStore.Ordering.Api.Application.Behaviors
 {

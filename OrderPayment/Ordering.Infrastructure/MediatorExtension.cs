@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using RainShineStore.Ordering.Domain.SeedWork;
 
 namespace RainShineStore.Ordering.Infrastructure
 {

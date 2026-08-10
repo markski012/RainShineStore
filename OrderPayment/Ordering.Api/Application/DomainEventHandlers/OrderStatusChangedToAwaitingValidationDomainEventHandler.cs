@@ -1,4 +1,10 @@
 ﻿using MediatR;
+using RainShineStore.Ordering.Api.Application.IntegrationEvents;
+using RainShineStore.Ordering.Api.Application.IntegrationEvents.Events;
+using RainShineStore.Ordering.Api.Extensions;
+using RainShineStore.Ordering.Domain.AggregatesModel.BuyerAggregate;
+using RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate;
+using RainShineStore.Ordering.Domain.Events;
 
 namespace RainShineStore.Ordering.Api.Application.DomainEventHandlers
 {

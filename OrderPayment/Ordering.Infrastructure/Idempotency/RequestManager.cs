@@ -1,4 +1,7 @@
-﻿namespace RainShineStore.Ordering.Infrastructure.Idempotency
+﻿using Microsoft.EntityFrameworkCore;
+using RainShineStore.Ordering.Domain.Exceptions;
+
+namespace RainShineStore.Ordering.Infrastructure.Idempotency
 {
     public class RequestManager : IRequestManager
     {

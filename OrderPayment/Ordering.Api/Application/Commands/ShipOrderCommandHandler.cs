@@ -1,4 +1,6 @@
 ﻿using MediatR;
+using RainShineStore.Ordering.Domain.AggregatesModel.OrderAggregate;
+using RainShineStore.Ordering.Infrastructure.Idempotency;
 
 namespace RainShineStore.Ordering.Api.Application.Commands
 {

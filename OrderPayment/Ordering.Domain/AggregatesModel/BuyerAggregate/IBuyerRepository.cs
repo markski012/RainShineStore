@@ -1,4 +1,6 @@
-﻿namespace RainShineStore.Ordering.Domain.AggregatesModel.BuyerAggregate
+﻿using RainShineStore.Ordering.Domain.SeedWork;
+
+namespace RainShineStore.Ordering.Domain.AggregatesModel.BuyerAggregate
 {
     //This is just the RepositoryContracts or Interface defined at the Domain Layer
     //as requisite for the Buyer Aggregate
