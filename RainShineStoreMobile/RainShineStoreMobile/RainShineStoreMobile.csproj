@@ -66,7 +66,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.90" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
 
 		<!-- Aspire client integration: service discovery + resilience + telemetry,
@@ -95,8 +95,7 @@
 		     find Basket.cs/BasketGrpc.cs when targeting net10.0-windows10.0.19041.0. Basket.Api
 		     is only called live from the mobile heads (Android/iOS/MacCatalyst) - Windows gets
 		     a graceful "not available" fallback instead (see Services/Basket/BasketApiClient.cs). -->
-		<Protobuf Include="Protos\basket.proto" GrpcServices="Client"
-		          Condition="!$(TargetFramework.Contains('windows'))" />
+		<Protobuf Include="Protos\basket.proto" GrpcServices="Client" Condition="!$(TargetFramework.Contains('windows'))" />
 	</ItemGroup>
 
 </Project>

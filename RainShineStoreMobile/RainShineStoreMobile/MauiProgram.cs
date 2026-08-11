@@ -61,6 +61,10 @@ public static class MauiProgram
 		builder.Services.AddTransient<CatalogPage>();
 		builder.Services.AddTransient<BasketPage>();
 		builder.Services.AddTransient<OrdersPage>();
+		builder.Services.AddTransient<ProductDetailPage>();
+		builder.Services.AddTransient<CheckoutPage>();
+		builder.Services.AddTransient<PaymentPage>();
+		builder.Services.AddTransient<OrderDetailPage>();
 		builder.Services.AddSingleton<AppShell>();
 
 #if DEBUG

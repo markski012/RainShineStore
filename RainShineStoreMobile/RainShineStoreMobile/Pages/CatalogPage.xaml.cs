@@ -1,4 +1,4 @@
-﻿using RainShineStoreMobile.Services.Catalog;
+using RainShineStoreMobile.Services.Catalog;
 using System.Collections.ObjectModel;
 
 namespace RainShineStoreMobile.Pages;
@@ -7,6 +7,16 @@ public partial class CatalogPage : ContentPage
 {
 	private readonly ICatalogApiClient _catalogApiClient;
 	public ObservableCollection<CatalogItemDto> Items { get; } = [];
+
+	private const int PageSize = 20;
+	private int _pageIndex;
+	private long _totalCount;
+	private IReadOnlyList<CatalogTypeDto> _types = [];
+	private IReadOnlyList<CatalogBrandDto> _brands = [];
+
+	// Guards SelectedIndexChanged from firing a reload while we're populating
+	// the Picker.ItemsSource ourselves (e.g. on first load).
+	private bool _suppressFilterEvents;
 
 	public CatalogPage(ICatalogApiClient catalogApiClient)
 	{
@@ -18,8 +28,37 @@ public partial class CatalogPage : ContentPage
 	protected override async void OnAppearing()
 	{
 		base.OnAppearing();
+		await LoadFiltersAsync();
 		await LoadAsync();
 	}
+
+	private async Task LoadFiltersAsync()
+	{
+		try
+		{
+			_types = await _catalogApiClient.GetCatalogTypesAsync();
+			_brands = await _catalogApiClient.GetCatalogBrandsAsync();
+
+			_suppressFilterEvents = true;
+			TypeFilterPicker.ItemsSource = new List<string> { "All types" }.Concat(_types.Select(t => t.Type)).ToList();
+			BrandFilterPicker.ItemsSource = new List<string> { "All brands" }.Concat(_brands.Select(b => b.Brand)).ToList();
+			TypeFilterPicker.SelectedIndex = 0;
+			BrandFilterPicker.SelectedIndex = 0;
+			_suppressFilterEvents = false;
+		}
+		catch (Exception ex)
+		{
+			// Filters are a progressive enhancement over plain browsing - if they fail to
+			// load, leave the pickers empty rather than blocking the whole page.
+			StatusLabel.Text = $"Couldn't load filters: {ex.Message}";
+		}
+	}
+
+	private int? SelectedTypeId =>
+		TypeFilterPicker.SelectedIndex > 0 ? _types[TypeFilterPicker.SelectedIndex - 1].Id : null;
+
+	private int? SelectedBrandId =>
+		BrandFilterPicker.SelectedIndex > 0 ? _brands[BrandFilterPicker.SelectedIndex - 1].Id : null;
 
 	private async Task LoadAsync()
 	{
@@ -27,9 +66,15 @@ public partial class CatalogPage : ContentPage
 		StatusLabel.Text = string.Empty;
 		try
 		{
-			var items = await _catalogApiClient.GetItemsAsync();
+			var typeId = SelectedTypeId;
+			var page = typeId is not null
+				? await _catalogApiClient.GetItemsByTypeAndBrandAsync(typeId.Value, SelectedBrandId, _pageIndex, PageSize)
+				: await _catalogApiClient.GetItemsAsync(_pageIndex, PageSize);
+
+			_totalCount = page.Count;
+
 			Items.Clear();
-			foreach (var item in items)
+			foreach (var item in page.Data)
 			{
 				Items.Add(item);
 			}
@@ -38,6 +83,8 @@ public partial class CatalogPage : ContentPage
 			{
 				StatusLabel.Text = "No products found.";
 			}
+
+			UpdatePagingControls();
 		}
 		catch (Exception ex)
 		{
@@ -49,5 +96,54 @@ public partial class CatalogPage : ContentPage
 		}
 	}
 
+	private void UpdatePagingControls()
+	{
+		var totalPages = _totalCount == 0 ? 1 : (int)Math.Ceiling(_totalCount / (double)PageSize);
+		PageLabel.Text = $"Page {_pageIndex + 1} of {totalPages}";
+		PreviousPageButton.IsEnabled = _pageIndex > 0;
+		NextPageButton.IsEnabled = (long)(_pageIndex + 1) * PageSize < _totalCount;
+	}
+
 	private async void OnRefreshClicked(object? sender, EventArgs e) => await LoadAsync();
+
+	private async void OnFilterChanged(object? sender, EventArgs e)
+	{
+		if (_suppressFilterEvents) return;
+		_pageIndex = 0;
+		await LoadAsync();
+	}
+
+	private async void OnClearFilterClicked(object? sender, EventArgs e)
+	{
+		_suppressFilterEvents = true;
+		TypeFilterPicker.SelectedIndex = 0;
+		BrandFilterPicker.SelectedIndex = 0;
+		_suppressFilterEvents = false;
+
+		_pageIndex = 0;
+		await LoadAsync();
+	}
+
+	private async void OnPreviousPageClicked(object? sender, EventArgs e)
+	{
+		if (_pageIndex == 0) return;
+		_pageIndex--;
+		await LoadAsync();
+	}
+
+	private async void OnNextPageClicked(object? sender, EventArgs e)
+	{
+		_pageIndex++;
+		await LoadAsync();
+	}
+
+	private async void OnItemSelected(object? sender, SelectionChangedEventArgs e)
+	{
+		if (e.CurrentSelection.FirstOrDefault() is not CatalogItemDto item) return;
+
+		// Deselect immediately so re-tapping the same item after returning fires SelectionChanged again.
+		((CollectionView)sender!).SelectedItem = null;
+
+		await Shell.Current.GoToAsync($"{nameof(ProductDetailPage)}?itemId={item.Id}");
+	}
 }

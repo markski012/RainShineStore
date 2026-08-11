@@ -38,6 +38,8 @@ public partial class BasketPage : ContentPage
 			{
 				StatusLabel.Text = "Your basket is empty.";
 			}
+
+			UpdateTotal();
 		}
 		catch (Exception ex)
 		{
@@ -47,6 +49,13 @@ public partial class BasketPage : ContentPage
 		{
 			BusyIndicator.IsRunning = false;
 		}
+	}
+
+	private void UpdateTotal()
+	{
+		var total = Items.Sum(i => i.UnitPrice * i.Quantity);
+		TotalLabel.Text = $"Total: {total:C}";
+		CheckoutButton.IsEnabled = Items.Count > 0;
 	}
 
 	private async void OnRefreshClicked(object? sender, EventArgs e) => await LoadAsync();
@@ -59,6 +68,7 @@ public partial class BasketPage : ContentPage
 			await _basketApiClient.DeleteBasketAsync();
 			Items.Clear();
 			StatusLabel.Text = "Your basket is empty.";
+			UpdateTotal();
 		}
 		catch (Exception ex)
 		{
@@ -68,5 +78,68 @@ public partial class BasketPage : ContentPage
 		{
 			BusyIndicator.IsRunning = false;
 		}
+	}
+
+	private async void OnIncrementClicked(object? sender, EventArgs e) =>
+		await ChangeQuantityAsync(GetItem(sender), delta: 1);
+
+	private async void OnDecrementClicked(object? sender, EventArgs e) =>
+		await ChangeQuantityAsync(GetItem(sender), delta: -1);
+
+	private async void OnRemoveClicked(object? sender, EventArgs e)
+	{
+		var item = GetItem(sender);
+		if (item is null) return;
+		await PersistAsync(Items.Where(i => i.ProductId != item.ProductId).ToList());
+	}
+
+	private static BasketItemDto? GetItem(object? sender) =>
+		(sender as Button)?.BindingContext as BasketItemDto;
+
+	private async Task ChangeQuantityAsync(BasketItemDto? item, int delta)
+	{
+		if (item is null) return;
+
+		var newQuantity = item.Quantity + delta;
+		if (newQuantity < 1) return;
+
+		var updated = Items.Select(i => i.ProductId == item.ProductId ? i with { Quantity = newQuantity } : i).ToList();
+		await PersistAsync(updated);
+	}
+
+	private async Task PersistAsync(IReadOnlyList<BasketItemDto> items)
+	{
+		BusyIndicator.IsRunning = true;
+		StatusLabel.Text = string.Empty;
+		try
+		{
+			var result = await _basketApiClient.UpdateBasketAsync(items);
+			Items.Clear();
+			foreach (var i in result)
+			{
+				Items.Add(i);
+			}
+
+			if (Items.Count == 0)
+			{
+				StatusLabel.Text = "Your basket is empty.";
+			}
+
+			UpdateTotal();
+		}
+		catch (Exception ex)
+		{
+			StatusLabel.Text = $"Couldn't update your basket: {ex.Message}";
+		}
+		finally
+		{
+			BusyIndicator.IsRunning = false;
+		}
+	}
+
+	private async void OnCheckoutClicked(object? sender, EventArgs e)
+	{
+		if (Items.Count == 0) return;
+		await Shell.Current.GoToAsync(nameof(CheckoutPage));
 	}
 }

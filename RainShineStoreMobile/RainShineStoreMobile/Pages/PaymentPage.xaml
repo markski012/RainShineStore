@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RainShineStoreMobile.Pages.PaymentPage"
+             Title="Payment">
+    <Grid RowDefinitions="Auto,Auto,*">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Padding="12,8" ColumnSpacing="10">
+            <Image Source="rslogo_combined.svg" WidthRequest="28" HeightRequest="29" Aspect="AspectFit" Grid.Column="0" />
+            <Label Text="Secure payment" FontAttributes="Bold" FontSize="18" VerticalOptions="Center" Grid.Column="1" />
+        </Grid>
+        <VerticalStackLayout Grid.Row="1" Padding="12,0">
+            <ActivityIndicator x:Name="BusyIndicator" IsRunning="False" />
+            <Label x:Name="StatusLabel" HorizontalTextAlignment="Center" TextColor="Red" />
+        </VerticalStackLayout>
+        <!--
+            Stripe has no first-party MAUI PaymentSheet SDK that builds reliably against
+            this repo's Android toolchain (see plan.md's spike results: both community
+            candidates - Stripe.MAUI and XDev.Stripe.PaymentSheets - fail at the native
+            Gradle/AndroidX-binding level). This renders Stripe's own hosted Payment
+            Element inside a WebView instead, using the PaymentIntent client secret from
+            POST /api/payment/create-intent - still Stripe-hosted UI, just not a native
+            control, and it introduces no new Android native dependencies.
+        -->
+        <WebView x:Name="PaymentWebView" Grid.Row="2" Navigating="OnWebViewNavigating" />
+    </Grid>
+</ContentPage>

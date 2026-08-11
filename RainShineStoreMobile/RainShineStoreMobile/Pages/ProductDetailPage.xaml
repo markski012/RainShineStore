@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:RainShineStoreMobile.Services.Catalog"
+             x:Class="RainShineStoreMobile.Pages.ProductDetailPage"
+             Title="Product">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <Image Source="rslogo_combined.svg" WidthRequest="28" HeightRequest="29" Aspect="AspectFit" Grid.Column="0" />
+                <Label Text="Product details" FontAttributes="Bold" FontSize="18" VerticalOptions="Center" Grid.Column="1" />
+            </Grid>
+
+            <ActivityIndicator x:Name="BusyIndicator" IsRunning="False" />
+            <Label x:Name="StatusLabel" HorizontalTextAlignment="Center" TextColor="Gray" />
+
+            <Image x:Name="ItemImage" HeightRequest="220" Aspect="AspectFit" />
+            <Label x:Name="NameLabel" FontSize="22" FontAttributes="Bold" />
+            <Label x:Name="DescriptionLabel" TextColor="Gray" />
+            <Label x:Name="PriceLabel" FontSize="18" FontAttributes="Bold" />
+
+            <!-- Rating summary -->
+            <Frame BorderColor="LightGray" Padding="12">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="RatingSummaryLabel" FontAttributes="Bold" />
+                    <Label x:Name="RatingCountLabel" FontSize="12" TextColor="Gray" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Add to basket -->
+            <Grid ColumnDefinitions="Auto,Auto,Auto,*" ColumnSpacing="10">
+                <Button x:Name="DecrementButton" Text="−" WidthRequest="44" Clicked="OnDecrementQuantityClicked" Grid.Column="0" />
+                <Label x:Name="QuantityLabel" Text="1" FontSize="18" VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="30" Grid.Column="1" />
+                <Button x:Name="IncrementButton" Text="+" WidthRequest="44" Clicked="OnIncrementQuantityClicked" Grid.Column="2" />
+                <Button x:Name="AddToBasketButton" Text="Add to basket" Clicked="OnAddToBasketClicked" Grid.Column="3" />
+            </Grid>
+            <Label x:Name="AddToBasketStatusLabel" HorizontalTextAlignment="Center" TextColor="Green" />
+
+            <BoxView HeightRequest="1" Color="LightGray" />
+
+            <!-- Reviews -->
+            <Label Text="Reviews" FontAttributes="Bold" FontSize="16" />
+            <CollectionView x:Name="ReviewsCollectionView" ItemsSource="{Binding Reviews}" HeightRequest="260">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ProductReviewDto">
+                        <VerticalStackLayout Padding="0,8" Spacing="2">
+                            <Label Text="{Binding Title}" FontAttributes="Bold" />
+                            <Label FontSize="12" TextColor="Gray">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding Rating, StringFormat='{0}★ · '}" />
+                                        <Span Text="{Binding ReviewerName}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Label Text="{Binding Body}" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <BoxView HeightRequest="1" Color="LightGray" />
+
+            <!-- Write a review -->
+            <Label Text="Write a review" FontAttributes="Bold" FontSize="16" />
+            <Entry x:Name="ReviewerNameEntry" Placeholder="Your name" />
+            <Entry x:Name="ReviewTitleEntry" Placeholder="Title" />
+            <Editor x:Name="ReviewBodyEditor" Placeholder="Your review" HeightRequest="80" />
+            <Picker x:Name="ReviewRatingPicker" Title="Rating">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>1</x:String>
+                        <x:String>2</x:String>
+                        <x:String>3</x:String>
+                        <x:String>4</x:String>
+                        <x:String>5</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <Button x:Name="SubmitReviewButton" Text="Submit review" Clicked="OnSubmitReviewClicked" />
+            <Label x:Name="ReviewStatusLabel" HorizontalTextAlignment="Center" TextColor="Gray" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

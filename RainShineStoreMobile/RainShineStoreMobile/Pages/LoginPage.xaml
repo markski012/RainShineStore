@@ -8,6 +8,11 @@
                           HorizontalOptions="Center"
                           Spacing="20"
                           Padding="30">
+        <Image Source="rslogo_combined.svg"
+               WidthRequest="140"
+               HeightRequest="145"
+               Aspect="AspectFit"
+               HorizontalOptions="Center" />
         <Label Text="RainShine Store"
                FontSize="32"
                FontAttributes="Bold"

@@ -148,22 +148,23 @@ var webhooksClient = builder.AddProject<Projects.Webhooks_Web>("webhooks-web")
 webhooksClient.WithEnvironment("CallBackUrl", webhooksClient.GetEndpoint("http"));
 
 // ── IdentityService: client redirect URI base URLs ────────────────────────────
-// NOTE: Injecting endpoint references from other services creates circular
-// dependency issues in DCP (especially when a service lacks the requested
-// launch profile). Use the Aspire-allocated URLs for services that have a
-// matching profile; fall back to static config for those that don't.
-// Admin.Web, Driver.Web and Webhooks.Web only define an "http" launch profile
-// (no "https"). Requesting a nonexistent-profile endpoint here would make DCP
-// fail to resolve identity-api's environment variables, sending identity-api
-// straight to FailedToStart before its process is even launched - so only the
-// *Https variant is set for services (RainShineStore.Web) that actually have
-// an "https" profile.
+// NOTE: Injecting *any* endpoint reference from rainshineWeb/adminWeb/driverWeb/
+// webhooksClient into identityApi here creates a genuine circular dependency in
+// the DCP resource graph: those services already depend on identityApi (via
+// Identity__BaseUrl/Identity__Url/IdentityUrl above), so if identityApi in turn
+// depends on *their* endpoints, DCP can never resolve a valid start order and
+// silently leaves both identity-api (and anything WaitFor'ing on it, e.g.
+// chat-api) stuck in NotReady/never-created - they never even appear as OS
+// processes. Each of these projects' dev-mode "http" launch-profile port is
+// fixed/static (Admin.Web:53830, Driver.Web:53833, Webhooks.Web:37820,
+// RainShineStore.Web:37810 http / 20708 https - see their launchSettings.json),
+// so use those static URLs directly instead of GetEndpoint() to break the cycle.
 identityApi
-    .WithEnvironment("Clients__WebApp__BaseUrl", rainshineWeb.GetEndpoint("http"))
-    .WithEnvironment("Clients__WebApp__BaseUrlHttps", rainshineWeb.GetEndpoint("https"))
-    .WithEnvironment("Clients__AdminWeb__BaseUrl", adminWeb.GetEndpoint("http"))
-    .WithEnvironment("Clients__DriverWeb__BaseUrl", driverWeb.GetEndpoint("http"))
-    .WithEnvironment("Clients__WebhooksClient__BaseUrl", webhooksClient.GetEndpoint("http"));
+    .WithEnvironment("Clients__WebApp__BaseUrl", "http://localhost:37810")
+    .WithEnvironment("Clients__WebApp__BaseUrlHttps", "https://localhost:20708")
+    .WithEnvironment("Clients__AdminWeb__BaseUrl", "http://localhost:53830")
+    .WithEnvironment("Clients__DriverWeb__BaseUrl", "http://localhost:53833")
+    .WithEnvironment("Clients__WebhooksClient__BaseUrl", "http://localhost:37820");
 
 static bool ShouldUseHttpForEndpoints()
 {

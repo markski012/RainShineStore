@@ -7,10 +7,14 @@
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="Refresh" Clicked="OnRefreshClicked" />
     </ContentPage.ToolbarItems>
-    <Grid RowDefinitions="Auto,Auto,*">
-        <ActivityIndicator x:Name="BusyIndicator" Grid.Row="0" IsRunning="False" />
-        <Label x:Name="StatusLabel" Grid.Row="1" HorizontalTextAlignment="Center" TextColor="Gray" Padding="10" />
-        <CollectionView Grid.Row="2" ItemsSource="{Binding Orders}">
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Padding="12,8" ColumnSpacing="10">
+            <Image Source="rslogo_combined.svg" WidthRequest="32" HeightRequest="33" Aspect="AspectFit" Grid.Column="0" />
+            <Label Text="Orders" FontAttributes="Bold" FontSize="18" VerticalOptions="Center" Grid.Column="1" />
+        </Grid>
+        <ActivityIndicator x:Name="BusyIndicator" Grid.Row="1" IsRunning="False" />
+        <Label x:Name="StatusLabel" Grid.Row="2" HorizontalTextAlignment="Center" TextColor="Gray" Padding="10" />
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Orders}" SelectionMode="Single" SelectionChanged="OnOrderSelected">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:OrderSummaryDto">
                     <Grid Padding="12" ColumnDefinitions="*,Auto" ColumnSpacing="12">

@@ -7,10 +7,25 @@
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="Refresh" Clicked="OnRefreshClicked" />
     </ContentPage.ToolbarItems>
-    <Grid RowDefinitions="Auto,Auto,*">
-        <ActivityIndicator x:Name="BusyIndicator" Grid.Row="0" IsRunning="False" />
-        <Label x:Name="StatusLabel" Grid.Row="1" HorizontalTextAlignment="Center" TextColor="Gray" Padding="10" />
-        <CollectionView Grid.Row="2" ItemsSource="{Binding Items}">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Padding="12,8" ColumnSpacing="10">
+            <Image Source="rslogo_combined.svg" WidthRequest="32" HeightRequest="33" Aspect="AspectFit" Grid.Column="0" />
+            <Label Text="Catalog" FontAttributes="Bold" FontSize="18" VerticalOptions="Center" Grid.Column="1" />
+        </Grid>
+
+        <!-- Filters: type/brand pickers - selecting a type reloads brands scoped to it server-side is
+             not available, so brand list is the full catalog-wide brand list; "Clear" resets both
+             pickers and falls back to unfiltered/paginated browsing. -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,Auto" ColumnSpacing="8" Padding="12,0">
+            <Picker x:Name="TypeFilterPicker" Title="Type" Grid.Column="0" SelectedIndexChanged="OnFilterChanged" />
+            <Picker x:Name="BrandFilterPicker" Title="Brand" Grid.Column="1" SelectedIndexChanged="OnFilterChanged" />
+            <Button x:Name="ClearFilterButton" Text="Clear" Grid.Column="2" Clicked="OnClearFilterClicked" />
+        </Grid>
+
+        <ActivityIndicator x:Name="BusyIndicator" Grid.Row="2" IsRunning="False" />
+        <Label x:Name="StatusLabel" Grid.Row="3" HorizontalTextAlignment="Center" TextColor="Gray" Padding="10" />
+
+        <CollectionView Grid.Row="4" ItemsSource="{Binding Items}" SelectionMode="Single" SelectionChanged="OnItemSelected">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:CatalogItemDto">
                     <Grid Padding="12" ColumnDefinitions="Auto,*" ColumnSpacing="12">
@@ -24,5 +39,12 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+
+        <!-- Pagination controls -->
+        <Grid Grid.Row="5" ColumnDefinitions="Auto,*,Auto" Padding="12,8" ColumnSpacing="8">
+            <Button x:Name="PreviousPageButton" Text="◀ Prev" Grid.Column="0" Clicked="OnPreviousPageClicked" />
+            <Label x:Name="PageLabel" Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center" TextColor="Gray" />
+            <Button x:Name="NextPageButton" Text="Next ▶" Grid.Column="2" Clicked="OnNextPageClicked" />
+        </Grid>
     </Grid>
 </ContentPage>

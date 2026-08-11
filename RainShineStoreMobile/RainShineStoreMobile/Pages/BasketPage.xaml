@@ -8,19 +8,32 @@
         <ToolbarItem Text="Refresh" Clicked="OnRefreshClicked" />
         <ToolbarItem Text="Clear" Clicked="OnClearClicked" />
     </ContentPage.ToolbarItems>
-    <Grid RowDefinitions="Auto,Auto,*">
-        <ActivityIndicator x:Name="BusyIndicator" Grid.Row="0" IsRunning="False" />
-        <Label x:Name="StatusLabel" Grid.Row="1" HorizontalTextAlignment="Center" TextColor="Gray" Padding="10" />
-        <CollectionView Grid.Row="2" ItemsSource="{Binding Items}">
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Padding="12,8" ColumnSpacing="10">
+            <Image Source="rslogo_combined.svg" WidthRequest="32" HeightRequest="33" Aspect="AspectFit" Grid.Column="0" />
+            <Label Text="Basket" FontAttributes="Bold" FontSize="18" VerticalOptions="Center" Grid.Column="1" />
+        </Grid>
+        <ActivityIndicator x:Name="BusyIndicator" Grid.Row="1" IsRunning="False" />
+        <Label x:Name="StatusLabel" Grid.Row="2" HorizontalTextAlignment="Center" TextColor="Gray" Padding="10" />
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Items}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:BasketItemDto">
-                    <Grid Padding="12" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
-                        <Label Text="{Binding ProductName}" Grid.Column="0" VerticalOptions="Center" />
-                        <Label Text="{Binding Quantity, StringFormat='x{0}'}" Grid.Column="1" VerticalOptions="Center" />
-                        <Label Text="{Binding UnitPrice, StringFormat='{0:C}'}" Grid.Column="2" VerticalOptions="Center" />
+                    <Grid Padding="12" ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                            <Label Text="{Binding ProductName}" FontAttributes="Bold" />
+                            <Label Text="{Binding UnitPrice, StringFormat='{0:C} each'}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                        <Button Text="−" WidthRequest="40" Grid.Column="1" Clicked="OnDecrementClicked" />
+                        <Label Text="{Binding Quantity}" Grid.Column="2" VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="24" />
+                        <Button Text="+" WidthRequest="40" Grid.Column="3" Clicked="OnIncrementClicked" />
+                        <Button Text="Remove" Grid.Column="4" Clicked="OnRemoveClicked" />
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+        <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Padding="12" ColumnSpacing="10">
+            <Label x:Name="TotalLabel" Grid.Column="0" FontAttributes="Bold" VerticalOptions="Center" />
+            <Button x:Name="CheckoutButton" Text="Checkout" Grid.Column="1" Clicked="OnCheckoutClicked" />
+        </Grid>
     </Grid>
 </ContentPage>

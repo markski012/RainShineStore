@@ -50,4 +50,12 @@ public partial class OrdersPage : ContentPage
 	}
 
 	private async void OnRefreshClicked(object? sender, EventArgs e) => await LoadAsync();
+
+	private async void OnOrderSelected(object? sender, SelectionChangedEventArgs e)
+	{
+		if (e.CurrentSelection.FirstOrDefault() is not OrderSummaryDto order) return;
+		((CollectionView)sender!).SelectedItem = null;
+
+		await Shell.Current.GoToAsync($"{nameof(OrderDetailPage)}?orderId={order.OrderNumber}");
+	}
 }
