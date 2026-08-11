@@ -30,8 +30,13 @@ var launchProfileName = ShouldUseHttpForEndpoints() ? "http" : "https";
 
 // ── IdentityService — runs locally in dev via Aspire ─────────────────────────
 // In production the deployed https://auth.rsmits.it is used instead.
+// Fixed port (37528) so the mobile app (RainShineStoreMobile) and other
+// external dev clients can target a stable Identity URL across AppHost
+// restarts, instead of Aspire's normally-randomized dynamic port allocation.
+// See RainShineStoreMobile/Configuration/AppSettings.cs (IdentityBaseUrl).
 var identityApi = builder.AddProject<Projects.IdentityService_Api>("identity-api")
     .WithReference(identityDb)
+    .WithEndpoint(port: 37528, scheme: launchProfileName, name: launchProfileName, isProxied: false)
     .WithHttpHealthCheck("/health/ready");
 
 var identityEndpoint = identityApi.GetEndpoint(launchProfileName);
@@ -42,6 +47,7 @@ var apiService = builder.AddProject<Projects.RainShineStore_ApiService>("apiserv
 var basketApi = builder.AddProject<Projects.Basket_Api>("basket-api")
     .WithReference(rabbitMq)
     .WithReference(redis)
+    .WithEndpoint(port: 20308, scheme: launchProfileName, name: launchProfileName, isProxied: false)
     .WithEnvironment("Identity__Url", identityEndpoint);
 
 var catalogApi = builder.AddProject<Projects.Catalog_Api>("catalog-api")
@@ -99,10 +105,14 @@ var driverWeb = builder.AddProject<Projects.Driver_Web>("driver-web")
     .WithEnvironment("Identity__BaseUrl", identityEndpoint)
     .WithExternalHttpEndpoints();
 
+// Fixed port (32738) so the mobile app can target a stable Gateway URL across
+// AppHost restarts. See RainShineStoreMobile/Configuration/AppSettings.cs
+// (GatewayBaseUrl).
 var gatewayService = builder.AddProject<Projects.GatewayService_Api>("gatewayservice-api")
     .WithReference(catalogApi)
     .WithReference(orderingApi)
     .WithReference(searchServiceApi)
+    .WithEndpoint(port: 32738, scheme: launchProfileName, name: launchProfileName, isProxied: false)
     .WithExternalHttpEndpoints();
 
 // ── Storefront ────────────────────────────────────────────────────────────────

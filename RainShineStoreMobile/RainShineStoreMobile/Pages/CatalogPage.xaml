@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:RainShineStoreMobile.Services.Catalog"
+             x:Class="RainShineStoreMobile.Pages.CatalogPage"
+             Title="Catalog">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Refresh" Clicked="OnRefreshClicked" />
+    </ContentPage.ToolbarItems>
+    <Grid RowDefinitions="Auto,Auto,*">
+        <ActivityIndicator x:Name="BusyIndicator" Grid.Row="0" IsRunning="False" />
+        <Label x:Name="StatusLabel" Grid.Row="1" HorizontalTextAlignment="Center" TextColor="Gray" Padding="10" />
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Items}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:CatalogItemDto">
+                    <Grid Padding="12" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Image Source="{Binding PictureUrl}" WidthRequest="64" HeightRequest="64" Aspect="AspectFill" Grid.Column="0" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                            <Label Text="{Binding Description}" FontSize="12" TextColor="Gray" LineBreakMode="TailTruncation" />
+                            <Label Text="{Binding Price, StringFormat='{0:C}'}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

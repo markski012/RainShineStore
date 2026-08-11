@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="RainShineStoreMobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:RainShineStoreMobile.Pages"
+    Title="RainShine Store"
+    FlyoutBehavior="Disabled">
+
+    <ShellContent
+        Route="Login"
+        ContentTemplate="{DataTemplate pages:LoginPage}" />
+
+    <TabBar Route="Main">
+        <ShellContent
+            Title="Catalog"
+            Route="CatalogPage"
+            ContentTemplate="{DataTemplate pages:CatalogPage}" />
+        <ShellContent
+            Title="Basket"
+            Route="BasketPage"
+            ContentTemplate="{DataTemplate pages:BasketPage}" />
+        <ShellContent
+            Title="Orders"
+            Route="OrdersPage"
+            ContentTemplate="{DataTemplate pages:OrdersPage}" />
+    </TabBar>
+
+</Shell>
