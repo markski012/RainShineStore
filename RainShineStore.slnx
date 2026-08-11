@@ -1,57 +1,58 @@
 <Solution>
   <Folder Name="/Library/">
-    <Project Path="../../../../../../source/repos/RainShineStore/Library/Admin.Domain/Admin.Domain.csproj" Id="61a34d9a-9d7b-48fc-8737-782eae7f0e06" />
-    <Project Path="../../../../../../source/repos/RainShineStore/Library/Admin.Infrastructure/Admin.Infrastructure.csproj" Id="1109d7cf-26ad-4cf3-b295-7f442cf29482" />
-    <Project Path="../../../../../../source/repos/RainShineStore/Library/Chat.Domain/Chat.Domain.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/Library/Chat.Infrastructure/Chat.Infrastructure.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/Library/Contract/Contract.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/Library/Delivery.Domain/Delivery.Domain.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/Library/Delivery.Infrastructure/Delivery.Infrastructure.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/Library/EventBus/EventBus.csproj" Id="7549b119-e6a3-4a2b-82af-f30b14ac2bb1" />
-    <Project Path="../../../../../../source/repos/RainShineStore/Library/EventBusRabbitMQ/EventBusRabbitMQ.csproj" Id="559e20a9-7122-421a-a5f0-9479a646bf1f" />
-    <Project Path="../../../../../../source/repos/RainShineStore/Library/EventBusServiceBus/EventBusServiceBus.csproj" Id="317e472a-f65f-4af7-b8bc-3db2e667d6ee" />
-    <Project Path="../../../../../../source/repos/RainShineStore/Library/IntegrationEventLogEF/IntegrationEventLogEF.csproj" />
+    <Project Path="Library/Admin.Domain/Admin.Domain.csproj" />
+    <Project Path="Library/Admin.Infrastructure/Admin.Infrastructure.csproj" />
+    <Project Path="Library/Chat.Domain/Chat.Domain.csproj" />
+    <Project Path="Library/Chat.Infrastructure/Chat.Infrastructure.csproj" />
+    <Project Path="Library/Contract/Contract.csproj" />
+    <Project Path="Library/Delivery.Domain/Delivery.Domain.csproj" />
+    <Project Path="Library/Delivery.Infrastructure/Delivery.Infrastructure.csproj" />
+    <Project Path="Library/EventBus/EventBus.csproj" />
+    <Project Path="Library/EventBusRabbitMQ/EventBusRabbitMQ.csproj" />
+    <Project Path="Library/EventBusServiceBus/EventBusServiceBus.csproj" />
+    <Project Path="Library/IntegrationEventLogEF/IntegrationEventLogEF.csproj" />
   </Folder>
   <Folder Name="/Solution Items/" />
   <Folder Name="/Sources/" />
   <Folder Name="/Sources/Aspire/">
-    <Project Path="../../../../../../source/repos/RainShineStore/RainShineStore.AppHost/RainShineStore.AppHost.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/RainShineStore.ServiceDefaults/RainShineStore.ServiceDefaults.csproj" />
+    <Project Path="RainShineStore.AppHost/RainShineStore.AppHost.csproj" />
+    <Project Path="RainShineStore.ServiceDefaults/RainShineStore.ServiceDefaults.csproj" />
   </Folder>
   <Folder Name="/Sources/OrderPayment/">
-    <Project Path="../../../../../../source/repos/RainShineStore/OrderPayment/Ordering.Api/Ordering.Api.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/OrderPayment/Ordering.Domain/Ordering.Domain.csproj" Id="4a3b3113-2627-4804-84a9-032d283fc3e2" />
-    <Project Path="../../../../../../source/repos/RainShineStore/OrderPayment/Ordering.Infrastructure/Ordering.Infrastructure.csproj" Id="8611795e-98f1-4075-8dd5-23517a6be620" />
-    <Project Path="../../../../../../source/repos/RainShineStore/OrderPayment/OrderProcessor/OrderProcessor.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/OrderPayment/PaymentProcessor/PaymentProcessor.csproj" />
+    <Project Path="OrderPayment/Ordering.Api/Ordering.Api.csproj" />
+    <Project Path="OrderPayment/Ordering.Domain/Ordering.Domain.csproj" />
+    <Project Path="OrderPayment/Ordering.Infrastructure/Ordering.Infrastructure.csproj" />
+    <Project Path="OrderPayment/OrderProcessor/OrderProcessor.csproj" />
+    <Project Path="OrderPayment/PaymentProcessor/PaymentProcessor.csproj" />
   </Folder>
   <Folder Name="/Sources/RSSClients/">
-    <Project Path="../../../../../../source/repos/RainShineStore/RainShineStoreMobile/RainShineStoreMobile/RainShineStoreMobile.csproj" Id="9073860a-e6e5-4188-8627-0c4cff533301">
+    <Project Path="RSSFEClients/Admin.Web/Admin.Web.csproj" />
+    <Project Path="RSSFEClients/Driver.Web/Driver.Web.csproj" />
+    <Project Path="RSSFEClients/RainShineStore.Web/RainShineStore.Web.csproj" />
+    <Project Path="RSSFEClients/Webhooks.Web/Webhooks.Web.csproj" />
+  </Folder>
+  <Folder Name="/Sources/RSSMobile/">
+    <Project Path="RainShineStoreMobile/RainShineStoreMobile/RainShineStoreMobile.csproj">
       <Deploy Solution="Debug|*" />
     </Project>
-    <Project Path="../../../../../../source/repos/RainShineStore/RSSFEClients/Admin.Web/Admin.Web.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/RSSFEClients/Driver.Web/Driver.Web.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/RSSFEClients/RainShineStore.Web/RainShineStore.Web.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/RSSFEClients/Webhooks.Web/Webhooks.Web.csproj" />
   </Folder>
   <Folder Name="/Sources/RSSServer/">
-    <Project Path="../../../../../../source/repos/RainShineStore/RainShineStore.ApiService/RainShineStore.ApiService.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/RSSBEServer/Admin.Api/Admin.Api.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/RSSBEServer/Basket.Api/Basket.Api.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/RSSBEServer/Catalog.Api/Catalog.Api.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/RSSBEServer/Chat.Api/Chat.Api.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/RSSBEServer/Delivery.Api/Delivery.Api.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/RSSBEServer/GatewayService.Api/GatewayService.Api.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/RSSBEServer/IdentityService.Api/IdentityService.Api.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/RSSBEServer/SearchService.Api/SearchService.Api.csproj" />
+    <Project Path="RSSBEServer/Admin.Api/Admin.Api.csproj" />
+    <Project Path="RSSBEServer/Basket.Api/Basket.Api.csproj" />
+    <Project Path="RSSBEServer/Catalog.Api/Catalog.Api.csproj" />
+    <Project Path="RSSBEServer/Chat.Api/Chat.Api.csproj" />
+    <Project Path="RSSBEServer/Delivery.Api/Delivery.Api.csproj" />
+    <Project Path="RSSBEServer/GatewayService.Api/GatewayService.Api.csproj" />
+    <Project Path="RSSBEServer/IdentityService.Api/IdentityService.Api.csproj" />
+    <Project Path="RSSBEServer/SearchService.Api/SearchService.Api.csproj" />
   </Folder>
   <Folder Name="/Sources/Webhooks/">
-    <Project Path="../../../../../../source/repos/RainShineStore/Webhooks/Webhooks.Api/Webhooks.Api.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/Webhooks/Webhooks.Contracts/Webhooks.Contracts.csproj" Id="7b79299a-705a-483b-a8f1-e3b8860b5975" />
-    <Project Path="../../../../../../source/repos/RainShineStore/Webhooks/Webhooks.Domain/Webhooks.Domain.csproj" />
-    <Project Path="../../../../../../source/repos/RainShineStore/Webhooks/Webhooks.Infrastructure/Webhooks.Infrastructure.csproj" />
+    <Project Path="Webhooks/Webhooks.Api/Webhooks.Api.csproj" />
+    <Project Path="Webhooks/Webhooks.Contracts/Webhooks.Contracts.csproj" />
+    <Project Path="Webhooks/Webhooks.Domain/Webhooks.Domain.csproj" />
+    <Project Path="Webhooks/Webhooks.Infrastructure/Webhooks.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/Tests/">
-    <Project Path="../../../../../../source/repos/RainShineStore/RainShineStore.Tests/RainShineStore.Tests.csproj" />
+    <Project Path="RainShineStore.Tests/RainShineStore.Tests.csproj" />
   </Folder>
 </Solution>

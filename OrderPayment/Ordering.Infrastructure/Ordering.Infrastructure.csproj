@@ -6,6 +6,12 @@
     <Nullable>disable</Nullable>
 	<RootNamespace>RainShineStore.Ordering.Infrastructure</RootNamespace>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Migrations\**" />
+    <EmbeddedResource Remove="Migrations\**" />
+    <None Remove="Migrations\**" />
+  </ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="MediatR" Version="14.2.0" />
 		<PackageReference Include="System.Reflection.TypeExtensions" Version="4.7.0" />
@@ -13,8 +19,5 @@
 	<ItemGroup>
 	  <ProjectReference Include="..\..\Library\IntegrationEventLogEF\IntegrationEventLogEF.csproj" />
 	  <ProjectReference Include="..\Ordering.Domain\Ordering.Domain.csproj" />
-	</ItemGroup>
-	<ItemGroup>
-	  <Folder Include="Migrations\" />
 	</ItemGroup>
 </Project>
