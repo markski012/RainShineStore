@@ -1,58 +1,12 @@
 <Solution>
-  <Folder Name="/Library/">
-    <Project Path="Library/Admin.Domain/Admin.Domain.csproj" />
-    <Project Path="Library/Admin.Infrastructure/Admin.Infrastructure.csproj" />
-    <Project Path="Library/Chat.Domain/Chat.Domain.csproj" />
-    <Project Path="Library/Chat.Infrastructure/Chat.Infrastructure.csproj" />
-    <Project Path="Library/Contract/Contract.csproj" />
-    <Project Path="Library/Delivery.Domain/Delivery.Domain.csproj" />
-    <Project Path="Library/Delivery.Infrastructure/Delivery.Infrastructure.csproj" />
-    <Project Path="Library/EventBus/EventBus.csproj" />
-    <Project Path="Library/EventBusRabbitMQ/EventBusRabbitMQ.csproj" />
-    <Project Path="Library/EventBusServiceBus/EventBusServiceBus.csproj" />
-    <Project Path="Library/IntegrationEventLogEF/IntegrationEventLogEF.csproj" />
-  </Folder>
+  <Folder Name="/Library/" />
   <Folder Name="/Solution Items/" />
   <Folder Name="/Sources/" />
-  <Folder Name="/Sources/Aspire/">
-    <Project Path="RainShineStore.AppHost/RainShineStore.AppHost.csproj" />
-    <Project Path="RainShineStore.ServiceDefaults/RainShineStore.ServiceDefaults.csproj" />
-  </Folder>
-  <Folder Name="/Sources/OrderPayment/">
-    <Project Path="OrderPayment/Ordering.Api/Ordering.Api.csproj" />
-    <Project Path="OrderPayment/Ordering.Domain/Ordering.Domain.csproj" />
-    <Project Path="OrderPayment/Ordering.Infrastructure/Ordering.Infrastructure.csproj" />
-    <Project Path="OrderPayment/OrderProcessor/OrderProcessor.csproj" />
-    <Project Path="OrderPayment/PaymentProcessor/PaymentProcessor.csproj" />
-  </Folder>
-  <Folder Name="/Sources/RSSClients/">
-    <Project Path="RSSFEClients/Admin.Web/Admin.Web.csproj" />
-    <Project Path="RSSFEClients/Driver.Web/Driver.Web.csproj" />
-    <Project Path="RSSFEClients/RainShineStore.Web/RainShineStore.Web.csproj" />
-    <Project Path="RSSFEClients/Webhooks.Web/Webhooks.Web.csproj" />
-  </Folder>
-  <Folder Name="/Sources/RSSMobile/">
-    <Project Path="RainShineStoreMobile/RainShineStoreMobile/RainShineStoreMobile.csproj">
-      <Deploy Solution="Debug|*" />
-    </Project>
-  </Folder>
-  <Folder Name="/Sources/RSSServer/">
-    <Project Path="RSSBEServer/Admin.Api/Admin.Api.csproj" />
-    <Project Path="RSSBEServer/Basket.Api/Basket.Api.csproj" />
-    <Project Path="RSSBEServer/Catalog.Api/Catalog.Api.csproj" />
-    <Project Path="RSSBEServer/Chat.Api/Chat.Api.csproj" />
-    <Project Path="RSSBEServer/Delivery.Api/Delivery.Api.csproj" />
-    <Project Path="RSSBEServer/GatewayService.Api/GatewayService.Api.csproj" />
-    <Project Path="RSSBEServer/IdentityService.Api/IdentityService.Api.csproj" />
-    <Project Path="RSSBEServer/SearchService.Api/SearchService.Api.csproj" />
-  </Folder>
-  <Folder Name="/Sources/Webhooks/">
-    <Project Path="Webhooks/Webhooks.Api/Webhooks.Api.csproj" />
-    <Project Path="Webhooks/Webhooks.Contracts/Webhooks.Contracts.csproj" />
-    <Project Path="Webhooks/Webhooks.Domain/Webhooks.Domain.csproj" />
-    <Project Path="Webhooks/Webhooks.Infrastructure/Webhooks.Infrastructure.csproj" />
-  </Folder>
-  <Folder Name="/Tests/">
-    <Project Path="RainShineStore.Tests/RainShineStore.Tests.csproj" />
-  </Folder>
+  <Folder Name="/Sources/Aspire/" />
+  <Folder Name="/Sources/OrderPayment/" />
+  <Folder Name="/Sources/RSSClients/" />
+  <Folder Name="/Sources/RSSMobile/" />
+  <Folder Name="/Sources/RSSServer/" />
+  <Folder Name="/Sources/Webhooks/" />
+  <Folder Name="/Tests/" />
 </Solution>
