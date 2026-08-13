@@ -24,9 +24,30 @@
     <Project Path="OrderPayment/OrderProcessor/OrderProcessor.csproj" />
     <Project Path="OrderPayment/PaymentProcessor/PaymentProcessor.csproj" />
   </Folder>
-  <Folder Name="/Sources/RSSClients/" />
+  <Folder Name="/Sources/RSSClients/">
+    <Project Path="RSSFEClients/Admin.Web/Admin.Web.csproj" />
+    <Project Path="RSSFEClients/Driver.Web/Driver.Web.csproj" />
+    <Project Path="RSSFEClients/RainShineStore.Web/RainShineStore.Web.csproj" />
+    <Project Path="RSSFEClients/Webhooks.Web/Webhooks.Web.csproj" />
+  </Folder>
   <Folder Name="/Sources/RSSMobile/" />
-  <Folder Name="/Sources/RSSServer/" />
-  <Folder Name="/Sources/Webhooks/" />
-  <Folder Name="/Tests/" />
+  <Folder Name="/Sources/RSSServer/">
+    <Project Path="RSSBEServer/Admin.Api/Admin.Api.csproj" />
+    <Project Path="RSSBEServer/Basket.Api/Basket.Api.csproj" />
+    <Project Path="RSSBEServer/Catalog.Api/Catalog.Api.csproj" />
+    <Project Path="RSSBEServer/Chat.Api/Chat.Api.csproj" />
+    <Project Path="RSSBEServer/Delivery.Api/Delivery.Api.csproj" />
+    <Project Path="RSSBEServer/GatewayService.Api/GatewayService.Api.csproj" />
+    <Project Path="RSSBEServer/IdentityService.Api/IdentityService.Api.csproj" />
+    <Project Path="RSSBEServer/SearchService.Api/SearchService.Api.csproj" />
+  </Folder>
+  <Folder Name="/Sources/Webhooks/">
+    <Project Path="Webhooks/Webhooks.Api/Webhooks.Api.csproj" />
+    <Project Path="Webhooks/Webhooks.Contracts/Webhooks.Contracts.csproj" />
+    <Project Path="Webhooks/Webhooks.Domain/Webhooks.Domain.csproj" />
+    <Project Path="Webhooks/Webhooks.Infrastructure/Webhooks.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="RainShineStore.Tests/RainShineStore.Tests.csproj" />
+  </Folder>
 </Solution>
