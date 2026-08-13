@@ -30,7 +30,9 @@
     <Project Path="RSSFEClients/RainShineStore.Web/RainShineStore.Web.csproj" />
     <Project Path="RSSFEClients/Webhooks.Web/Webhooks.Web.csproj" />
   </Folder>
-  <Folder Name="/Sources/RSSMobile/" />
+  <Folder Name="/Sources/RSSMobile/">
+    <Project Path="RainShineStoreMobile/RainShineStoreMobile/RainShineStoreMobile.csproj" />
+  </Folder>
   <Folder Name="/Sources/RSSServer/">
     <Project Path="RSSBEServer/Admin.Api/Admin.Api.csproj" />
     <Project Path="RSSBEServer/Basket.Api/Basket.Api.csproj" />
