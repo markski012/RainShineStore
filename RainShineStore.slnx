@@ -1,5 +1,16 @@
 <Solution>
-  <Folder Name="/Library/" />
+  <Folder Name="/Library/">
+    <Project Path="Library/Admin.Domain/Admin.Domain.csproj" />
+    <Project Path="Library/Admin.Infrastructure/Admin.Infrastructure.csproj" />
+    <Project Path="Library/Chat.Domain/Chat.Domain.csproj" />
+    <Project Path="Library/Chat.Infrastructure/Chat.Infrastructure.csproj" />
+    <Project Path="Library/Contract/Contract.csproj" />
+    <Project Path="Library/Delivery.Domain/Delivery.Domain.csproj" />
+    <Project Path="Library/Delivery.Infrastructure/Delivery.Infrastructure.csproj" />
+    <Project Path="Library/EventBus/EventBus.csproj" />
+    <Project Path="Library/EventBusServiceBus/EventBusServiceBus.csproj" />
+    <Project Path="Library/IntegrationEventLogEF/IntegrationEventLogEF.csproj" />
+  </Folder>
   <Folder Name="/Solution Items/" />
   <Folder Name="/Sources/" />
   <Folder Name="/Sources/Aspire/" />
