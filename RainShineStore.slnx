@@ -13,8 +13,17 @@
   </Folder>
   <Folder Name="/Solution Items/" />
   <Folder Name="/Sources/" />
-  <Folder Name="/Sources/Aspire/" />
-  <Folder Name="/Sources/OrderPayment/" />
+  <Folder Name="/Sources/Aspire/">
+    <Project Path="RainShineStore.AppHost/RainShineStore.AppHost.csproj" />
+    <Project Path="RainShineStore.ServiceDefaults/RainShineStore.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Sources/OrderPayment/">
+    <Project Path="OrderPayment/Ordering.Api/Ordering.Api.csproj" />
+    <Project Path="OrderPayment/Ordering.Domain/Ordering.Domain.csproj" />
+    <Project Path="OrderPayment/Ordering.Infrastructure/Ordering.Infrastructure.csproj" />
+    <Project Path="OrderPayment/OrderProcessor/OrderProcessor.csproj" />
+    <Project Path="OrderPayment/PaymentProcessor/PaymentProcessor.csproj" />
+  </Folder>
   <Folder Name="/Sources/RSSClients/" />
   <Folder Name="/Sources/RSSMobile/" />
   <Folder Name="/Sources/RSSServer/" />
