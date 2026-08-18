@@ -41,9 +41,6 @@ var identityApi = builder.AddProject<Projects.IdentityService_Api>("identity-api
 
 var identityEndpoint = identityApi.GetEndpoint(launchProfileName);
 
-var apiService = builder.AddProject<Projects.RainShineStore_ApiService>("apiservice")
-    .WithHttpHealthCheck("/health");
-
 var basketApi = builder.AddProject<Projects.Basket_Api>("basket-api")
     .WithReference(rabbitMq)
     .WithReference(redis)
