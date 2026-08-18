@@ -18,11 +18,18 @@ public partial class CatalogPage : ContentPage
 	// the Picker.ItemsSource ourselves (e.g. on first load).
 	private bool _suppressFilterEvents;
 
+	// Adaptive grid: a single column on narrow/mobile widths, growing to a
+	// multi-column grid as the window widens (desktop). ~280 logical pixels
+	// per card keeps product cards readable at any column count.
+	private const double CardTargetWidth = 280;
+	private int _currentColumnCount = 1;
+
 	public CatalogPage(ICatalogApiClient catalogApiClient)
 	{
 		InitializeComponent();
 		_catalogApiClient = catalogApiClient;
 		BindingContext = this;
+		UpdateItemsLayout(Width);
 	}
 
 	protected override async void OnAppearing()
@@ -145,5 +152,18 @@ public partial class CatalogPage : ContentPage
 		((CollectionView)sender!).SelectedItem = null;
 
 		await Shell.Current.GoToAsync($"{nameof(ProductDetailPage)}?itemId={item.Id}");
+	}
+
+	private void OnPageSizeChanged(object? sender, EventArgs e) => UpdateItemsLayout(Width);
+
+	private void UpdateItemsLayout(double width)
+	{
+		var columnCount = width > 0 ? Math.Max(1, (int)(width / CardTargetWidth)) : 1;
+		if (columnCount == _currentColumnCount) return;
+
+		_currentColumnCount = columnCount;
+		ItemsCollectionView.ItemsLayout = columnCount > 1
+			? new GridItemsLayout(columnCount, ItemsLayoutOrientation.Vertical) { VerticalItemSpacing = 4, HorizontalItemSpacing = 4 }
+			: new LinearItemsLayout(ItemsLayoutOrientation.Vertical);
 	}
 }

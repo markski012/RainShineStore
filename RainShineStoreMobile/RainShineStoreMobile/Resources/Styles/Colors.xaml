@@ -27,6 +27,16 @@
     <Color x:Key="Gray900">#212121</Color>
     <Color x:Key="Gray950">#141414</Color>
 
+    <!-- Desktop/Windows theme layer: card surfaces + hover accents used by the
+         "Card" style and PointerOver visual states (see Styles.xaml). Harmless
+         on touch platforms since PointerOver never fires there. -->
+    <Color x:Key="SurfaceLight">#FFFFFF</Color>
+    <Color x:Key="SurfaceDark">#1F1F1F</Color>
+    <Color x:Key="SurfaceHoverLight">#F3F1FC</Color>
+    <Color x:Key="SurfaceHoverDark">#2A2438</Color>
+    <Color x:Key="CardBorderLight">#E4E0F5</Color>
+    <Color x:Key="CardBorderDark">#3A3450</Color>
+
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
     <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>

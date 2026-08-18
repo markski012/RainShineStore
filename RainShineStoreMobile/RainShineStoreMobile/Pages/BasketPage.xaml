@@ -18,16 +18,18 @@
         <CollectionView Grid.Row="3" ItemsSource="{Binding Items}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:BasketItemDto">
-                    <Grid Padding="12" ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="8">
-                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                            <Label Text="{Binding ProductName}" FontAttributes="Bold" />
-                            <Label Text="{Binding UnitPrice, StringFormat='{0:C} each'}" FontSize="12" TextColor="Gray" />
-                        </VerticalStackLayout>
-                        <Button Text="−" WidthRequest="40" Grid.Column="1" Clicked="OnDecrementClicked" />
-                        <Label Text="{Binding Quantity}" Grid.Column="2" VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="24" />
-                        <Button Text="+" WidthRequest="40" Grid.Column="3" Clicked="OnIncrementClicked" />
-                        <Button Text="Remove" Grid.Column="4" Clicked="OnRemoveClicked" />
-                    </Grid>
+                    <Border Style="{StaticResource Card}" Margin="12,6">
+                        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label Text="{Binding ProductName}" FontAttributes="Bold" />
+                                <Label Text="{Binding UnitPrice, StringFormat='{0:C} each'}" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                            <Button Text="−" WidthRequest="40" Grid.Column="1" Clicked="OnDecrementClicked" />
+                            <Label Text="{Binding Quantity}" Grid.Column="2" VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="24" />
+                            <Button Text="+" WidthRequest="40" Grid.Column="3" Clicked="OnIncrementClicked" />
+                            <Button Text="Remove" Grid.Column="4" Clicked="OnRemoveClicked" />
+                        </Grid>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>

@@ -12,6 +12,15 @@ public partial class App : Application
 
 	protected override Window CreateWindow(IActivationState? activationState)
 	{
-		return new Window(_appShell);
+		var window = new Window(_appShell);
+
+#if WINDOWS
+		// Desktop-only window chrome (default/minimum size + Mica backdrop) - see
+		// Platforms/Windows/WindowsWindowCustomizer.cs. Kept out of the mobile
+		// heads entirely via #if WINDOWS rather than a runtime platform check.
+		Platforms.Windows.WindowsWindowCustomizer.Apply(window);
+#endif
+
+		return window;
 	}
 }

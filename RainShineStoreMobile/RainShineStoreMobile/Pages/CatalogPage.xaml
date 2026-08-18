@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:RainShineStoreMobile.Services.Catalog"
              x:Class="RainShineStoreMobile.Pages.CatalogPage"
-             Title="Catalog">
+             Title="Catalog"
+             SizeChanged="OnPageSizeChanged">
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="Refresh" Clicked="OnRefreshClicked" />
     </ContentPage.ToolbarItems>
@@ -25,17 +26,19 @@
         <ActivityIndicator x:Name="BusyIndicator" Grid.Row="2" IsRunning="False" />
         <Label x:Name="StatusLabel" Grid.Row="3" HorizontalTextAlignment="Center" TextColor="Gray" Padding="10" />
 
-        <CollectionView Grid.Row="4" ItemsSource="{Binding Items}" SelectionMode="Single" SelectionChanged="OnItemSelected">
+        <CollectionView x:Name="ItemsCollectionView" Grid.Row="4" ItemsSource="{Binding Items}" SelectionMode="Single" SelectionChanged="OnItemSelected">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:CatalogItemDto">
-                    <Grid Padding="12" ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                        <Image Source="{Binding PictureUrl}" WidthRequest="64" HeightRequest="64" Aspect="AspectFill" Grid.Column="0" />
-                        <VerticalStackLayout Grid.Column="1" Spacing="2">
-                            <Label Text="{Binding Name}" FontAttributes="Bold" />
-                            <Label Text="{Binding Description}" FontSize="12" TextColor="Gray" LineBreakMode="TailTruncation" />
-                            <Label Text="{Binding Price, StringFormat='{0:C}'}" />
-                        </VerticalStackLayout>
-                    </Grid>
+                    <Border Style="{StaticResource Card}" Margin="6">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Image Source="{Binding PictureUrl}" WidthRequest="64" HeightRequest="64" Aspect="AspectFill" Grid.Column="0" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                <Label Text="{Binding Description}" FontSize="12" TextColor="Gray" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding Price, StringFormat='{0:C}'}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
