@@ -125,6 +125,7 @@ public partial class ProductDetailPage : ContentPage
 
 			await _basketApiClient.UpdateBasketAsync(current);
 			AddToBasketStatusLabel.Text = $"Added {_quantity} to your basket.";
+			Services.HapticsHelper.TryClick();
 		}
 		catch (Exception ex)
 		{

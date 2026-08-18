@@ -112,6 +112,7 @@ public partial class PaymentPage : ContentPage
 
 		if (string.Equals(status, "succeeded", StringComparison.OrdinalIgnoreCase))
 		{
+			Services.HapticsHelper.TryClick();
 			await Shell.Current.GoToAsync($"{nameof(OrderDetailPage)}?orderId={OrderId}");
 		}
 		else

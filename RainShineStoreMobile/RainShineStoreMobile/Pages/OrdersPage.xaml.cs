@@ -51,6 +51,12 @@ public partial class OrdersPage : ContentPage
 
 	private async void OnRefreshClicked(object? sender, EventArgs e) => await LoadAsync();
 
+	private async void OnPullToRefresh(object? sender, EventArgs e)
+	{
+		await LoadAsync();
+		ItemsRefreshView.IsRefreshing = false;
+	}
+
 	private async void OnOrderSelected(object? sender, SelectionChangedEventArgs e)
 	{
 		if (e.CurrentSelection.FirstOrDefault() is not OrderSummaryDto order) return;

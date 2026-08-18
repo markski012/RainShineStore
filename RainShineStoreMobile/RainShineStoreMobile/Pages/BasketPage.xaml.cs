@@ -60,6 +60,12 @@ public partial class BasketPage : ContentPage
 
 	private async void OnRefreshClicked(object? sender, EventArgs e) => await LoadAsync();
 
+	private async void OnPullToRefresh(object? sender, EventArgs e)
+	{
+		await LoadAsync();
+		ItemsRefreshView.IsRefreshing = false;
+	}
+
 	private async void OnClearClicked(object? sender, EventArgs e)
 	{
 		BusyIndicator.IsRunning = true;
@@ -94,7 +100,7 @@ public partial class BasketPage : ContentPage
 	}
 
 	private static BasketItemDto? GetItem(object? sender) =>
-		(sender as Button)?.BindingContext as BasketItemDto;
+		(sender as BindableObject)?.BindingContext as BasketItemDto;
 
 	private async Task ChangeQuantityAsync(BasketItemDto? item, int delta)
 	{

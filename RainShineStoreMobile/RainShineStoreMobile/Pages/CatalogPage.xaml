@@ -26,22 +26,24 @@
         <ActivityIndicator x:Name="BusyIndicator" Grid.Row="2" IsRunning="False" />
         <Label x:Name="StatusLabel" Grid.Row="3" HorizontalTextAlignment="Center" TextColor="Gray" Padding="10" />
 
-        <CollectionView x:Name="ItemsCollectionView" Grid.Row="4" ItemsSource="{Binding Items}" SelectionMode="Single" SelectionChanged="OnItemSelected">
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="models:CatalogItemDto">
-                    <Border Style="{StaticResource Card}" Margin="6">
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                            <Image Source="{Binding PictureUrl}" WidthRequest="64" HeightRequest="64" Aspect="AspectFill" Grid.Column="0" />
-                            <VerticalStackLayout Grid.Column="1" Spacing="2">
-                                <Label Text="{Binding Name}" FontAttributes="Bold" />
-                                <Label Text="{Binding Description}" FontSize="12" TextColor="Gray" LineBreakMode="TailTruncation" />
-                                <Label Text="{Binding Price, StringFormat='{0:C}'}" />
-                            </VerticalStackLayout>
-                        </Grid>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+        <RefreshView x:Name="ItemsRefreshView" Grid.Row="4" Refreshing="OnPullToRefresh">
+            <CollectionView x:Name="ItemsCollectionView" ItemsSource="{Binding Items}" SelectionMode="Single" SelectionChanged="OnItemSelected">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:CatalogItemDto">
+                        <Border Style="{StaticResource Card}" Margin="6">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                <Image Source="{Binding PictureUrl}" WidthRequest="64" HeightRequest="64" Aspect="AspectFill" Grid.Column="0" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Description}" FontSize="12" TextColor="Gray" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Price, StringFormat='{0:C}'}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
 
         <!-- Pagination controls -->
         <Grid Grid.Row="5" ColumnDefinitions="Auto,*,Auto" Padding="12,8" ColumnSpacing="8">

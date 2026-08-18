@@ -40,5 +40,15 @@
 			</array>
 		</dict>
 	</array>
+	<!-- Elegant-frontend polish: let each UIViewController opt into a status bar
+	     style appropriate for its content instead of one fixed style app-wide
+	     (matches the light/dark AppThemeBinding-driven styling already in use),
+	     and default to a dark-content status bar so it reads well over the
+	     app's light backgrounds. -->
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<true/>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleDarkContent</string>
 </dict>
 </plist>
+

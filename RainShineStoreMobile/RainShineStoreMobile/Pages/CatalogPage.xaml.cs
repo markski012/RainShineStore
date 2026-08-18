@@ -113,6 +113,12 @@ public partial class CatalogPage : ContentPage
 
 	private async void OnRefreshClicked(object? sender, EventArgs e) => await LoadAsync();
 
+	private async void OnPullToRefresh(object? sender, EventArgs e)
+	{
+		await LoadAsync();
+		ItemsRefreshView.IsRefreshing = false;
+	}
+
 	private async void OnFilterChanged(object? sender, EventArgs e)
 	{
 		if (_suppressFilterEvents) return;
